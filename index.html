@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The cardiac cell: Interactive class set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7FB;--surf:#FFFFFF;--surf2:#F2EDF5;--ink:#231A2F;--mute:#6B6178;--line:#DDD3E3;
+  --accent:#4B3A8C;--onaccent:#FFFFFF;--hl:#D98E04;
+  --rbc:#C8203E;--deoxy:#7E2141;--old:#9A5562;--nuc:#4B3A8C;--stem:#D9CBE8;--baso:#5F74C6;--baso2:#8C9BDB;
+  --poly:#A77BB4;--orth:#E2899C;--lumen:#FBF0D8;--plasma:#EDCB72;--bili:#D9A21B;--mac:#CBD6EE;--epo:#1F8A80;
+  --brown:#7B4A2A;--alpha:#ABA0E2;--beta:#EDAFC3;--heme:#D2691E;--mucosa:#F0A3B3;--jaund:#E2BE3A;
+  --warn:#C62828;--ok:#2E7D57;--glass:#9AA3B5;--clay:#E3DDD5;--buffy:#ECE8F0;--feces:#C9A27E;--kid:#D97C8E;--okbg:#E2F3E9;--lumen2:#FFF9EC;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15111B;--surf:#1F1927;--surf2:#2A2333;--ink:#EFE9F4;--mute:#A89DB5;--line:#3D3447;
+    --accent:#A99BF0;--onaccent:#15111B;--hl:#F2B33D;
+    --rbc:#E8475F;--deoxy:#B23E62;--old:#B97A86;--nuc:#9D8DE6;--stem:#4E3F63;--baso:#7488DA;--baso2:#5B6AA8;
+    --poly:#9C70AC;--orth:#D97389;--lumen:#2E2618;--plasma:#E2BF63;--bili:#F0B93A;--mac:#3A4A6E;--epo:#3CC3B4;
+    --brown:#A8693F;--alpha:#6E60B8;--beta:#B76A86;--heme:#E88A3C;--mucosa:#C97585;--jaund:#E2BE3A;
+    --warn:#FF6B6B;--ok:#52C28A;--glass:#7C8496;--clay:#5A544D;--buffy:#C9C4D2;--feces:#8C6A4C;--kid:#B95C70;--okbg:#16352A;--lumen2:#3A3020;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15111B;--surf:#1F1927;--surf2:#2A2333;--ink:#EFE9F4;--mute:#A89DB5;--line:#3D3447;
+  --accent:#A99BF0;--onaccent:#15111B;--hl:#F2B33D;
+  --rbc:#E8475F;--deoxy:#B23E62;--old:#B97A86;--nuc:#9D8DE6;--stem:#4E3F63;--baso:#7488DA;--baso2:#5B6AA8;
+  --poly:#9C70AC;--orth:#D97389;--lumen:#2E2618;--plasma:#E2BF63;--bili:#F0B93A;--mac:#3A4A6E;--epo:#3CC3B4;
+  --brown:#A8693F;--alpha:#6E60B8;--beta:#B76A86;--heme:#E88A3C;--mucosa:#C97585;--jaund:#E2BE3A;
+  --warn:#FF6B6B;--ok:#52C28A;--glass:#7C8496;--clay:#5A544D;--buffy:#C9C4D2;--feces:#8C6A4C;--kid:#B95C70;--okbg:#16352A;--lumen2:#3A3020;
+  color-scheme:dark;
+}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+button:disabled{opacity:.4;cursor:default}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5}
+.app{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.side{padding:28px 18px;border-right:1px solid var(--line);position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto}
+.side h1{font-size:1.6rem;line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.side .lede{margin:0 0 18px;color:var(--mute);font-size:.92rem}
+.grp{font-size:.88rem;color:var(--mute);margin:18px 10px 4px;font-weight:700}
+.nav a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:.98rem;line-height:1.3}
+.nav a .n{color:var(--mute);font-variant-numeric:tabular-nums;min-width:1.3em;text-align:right}
+.nav a:hover{background:var(--surf2)}
+.nav a[aria-current="page"]{background:var(--surf2);font-weight:700}
+.nav a[aria-current="page"] .n{color:var(--accent)}
+main{padding:28px 32px 48px;min-width:0}
+.mhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.mhead h2{font-size:2rem;margin:0;line-height:1.12;letter-spacing:-.015em;max-width:30ch}
+.mhead .ref{color:var(--mute);margin:6px 0 0;font-size:.95rem}
+button{font:inherit;font-size:.95rem;border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;line-height:1.2}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--onaccent);border-color:var(--accent);font-weight:700}
+button.link{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline;font-weight:700;margin-left:6px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.node:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.scen{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px;min-height:4px}
+.scen button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{background:var(--surf);border:1px solid var(--line);border-radius:18px;overflow-x:auto}
+.stage>svg{display:block;width:100%;height:auto;min-width:620px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;margin-top:16px;align-items:start}
+.cap{font-size:1.22rem;line-height:1.5;max-width:66ch;margin:0}
+.ask{margin:12px 0 0;padding:12px 16px;border-left:4px solid var(--hl);background:var(--surf2);border-radius:0 12px 12px 0;max-width:66ch;font-size:1.08rem}
+.ask b.k{display:block;font-size:.85rem;color:var(--mute)}
+.ask .ans{display:block;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--okbg);border-left:5px solid var(--ok);font-weight:700;font-size:1.15rem;line-height:1.45;color:var(--ink)}
+.ask .ans::before{content:"Why: ";color:var(--ok)}
+.mq{margin:4px 0 10px;font-size:1.12rem;font-weight:700}
+.mopts{display:grid;gap:8px}
+.mopt{display:flex;gap:12px;align-items:flex-start;text-align:left;border-radius:12px;padding:10px 14px;background:var(--surf);border:1.5px solid var(--line);width:100%;font-size:1.02rem;line-height:1.4}
+.mopt .ml{font-weight:700;color:var(--accent);min-width:1.1em}
+.mopt:hover:not(:disabled){border-color:var(--accent)}
+.mopt.right{border:2px solid var(--ok);background:var(--okbg)}
+.mopt.right .ml{color:var(--ok)}
+.mopt.wrong{border:2px solid var(--warn);text-decoration:line-through;text-decoration-color:var(--warn)}
+.mopt:disabled{opacity:1;cursor:default}
+.mopt.wrong:disabled{opacity:.7}
+.mfb{margin:10px 0 0;font-weight:700;font-size:1.08rem}
+.mfb.good{color:var(--ok)}.mfb.bad{color:var(--warn)}
+#qBody .ask{border-left:0;background:none;padding:0;max-width:none}
+#qBody .mq{font-size:1.25rem}
+.qscore{text-align:center;font-size:3rem;font-weight:700;margin:10px 0 0;color:var(--accent)}
+.showbtn{display:block;margin-top:10px;border:2px solid var(--ok);color:var(--ok);font-weight:700;background:var(--surf)}
+.showbtn:hover{background:var(--okbg);border-color:var(--ok)}
+.ask .hint{display:block;margin-top:6px;color:var(--mute);font-size:.9rem}
+.ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ctrl.single .stepbtn,.ctrl.single .toggle{display:none}
+.count{color:var(--mute);font-variant-numeric:tabular-nums;font-size:.95rem;min-width:6.5em;text-align:right}
+.toggle{display:inline-flex;gap:8px;align-items:center;font-size:.95rem;color:var(--mute);cursor:pointer;margin-right:6px}
+.toggle input{width:18px;height:18px;accent-color:var(--accent)}
+.extra{margin-top:20px}
+.extra:empty{display:none}
+.info{background:var(--surf2);border-radius:14px;padding:14px 18px;max-width:72ch;margin-top:12px}
+.info h3{margin:0 0 4px;font-size:1.1rem}
+.info p{margin:0}
+.note{color:var(--mute);font-size:.9rem;max-width:72ch}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.labt{border-collapse:collapse;min-width:420px;font-size:.98rem}
+.labt caption{text-align:left;font-weight:700;padding-bottom:6px}
+.labt td,.labt th{padding:7px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.labt th{color:var(--mute);font-weight:400}
+.scroll{overflow-x:auto}
+.calc{background:var(--surf2);border-radius:14px;padding:14px 18px;max-width:72ch}
+.calc input[type=range]{width:100%;max-width:420px;accent-color:var(--rbc);display:block;margin:8px 0}
+.labgrid{display:grid;grid-template-columns:minmax(220px,340px) minmax(0,1fr);gap:20px;padding:20px;align-items:start}
+.labgrid svg{width:100%;height:auto;display:block}
+.labctl label{display:block;margin:0 0 12px;font-weight:700}
+.labctl select,.labctl input{font:inherit;display:block;margin-top:6px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surf);color:var(--ink);max-width:100%}
+.labctl input{width:9em}
+.fb{font-weight:700;min-height:1.5em;font-size:1.12rem}
+.fb.good{color:var(--ok)} .fb.bad{color:var(--warn)}
+.bars td{white-space:nowrap}
+.bar{display:inline-block;height:12px;border-radius:6px;vertical-align:middle;margin-right:8px}
+.case{background:var(--surf2);border-radius:14px;padding:14px 18px;max-width:72ch;margin-top:12px}
+.case p{margin:8px 0 0}
+.case .ct{font-size:1.12rem}
+.esr-list{max-width:72ch;padding-left:1.2em}
+.esr-list li{margin:6px 0}
+.f-surf{fill:var(--surf)}
+.pent{fill:var(--surf2);stroke:var(--heme);stroke-width:4}
+.bondl{stroke:var(--ink);stroke-width:3;fill:none}
+.rack{fill:var(--surf2);stroke:var(--line);stroke-width:1.5}
+.tag{fill:var(--surf);stroke:var(--line);stroke-width:1.5}
+
+.modal{position:fixed;inset:0;background:rgba(18,12,26,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.mcard{background:var(--surf);color:var(--ink);border-radius:20px;max-width:920px;width:100%;max-height:calc(100% - 40px);overflow:auto;padding:28px 32px;box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .3s ease-out}
+.mcard .mk{margin:0;color:var(--accent);font-weight:700;font-size:.95rem}
+.mcard h2{margin:2px 0 18px;font-size:1.8rem;line-height:1.15}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mcols section{background:var(--surf2);border-radius:14px;padding:16px 20px}
+.mcols h3{margin:0 0 8px;font-size:1.15rem}
+.mcols ol,.mcols ul{margin:0;padding-left:1.25em}
+.mcols li{margin:7px 0;line-height:1.45}
+.mcols .lead{margin:0 0 4px;color:var(--mute);font-size:.95rem}
+.mfoot{display:flex;justify-content:flex-end;margin-top:20px}
+.mfoot button{font-size:1.05rem;padding:10px 26px}
+@media (max-width:760px){.mcols{grid-template-columns:1fr}.mcard{padding:20px}}
+body.present .side{display:none}
+body.present .app{grid-template-columns:1fr;max-width:none}
+body.present .cap{font-size:1.5rem}
+body.present .ask{font-size:1.25rem}
+@media (max-width:880px){
+  .app{grid-template-columns:1fr}
+  .side{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:16px 14px 10px}
+  .side .lede{margin-bottom:10px}
+  .nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:6px}
+  .grp{display:none}
+  .nav a{white-space:nowrap;border:1px solid var(--line)}
+  main{padding:18px 14px 40px}
+  .mhead h2{font-size:1.5rem}
+  .panel{grid-template-columns:1fr}
+  .ctrl{justify-content:flex-start}
+  .count{text-align:left}
+  .labgrid{grid-template-columns:1fr}
+  .cap{font-size:1.08rem}
+}
+
+/* SVG */
+.t{fill:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-size:15px}
+.t-s{font-size:13px;fill:var(--mute)}
+.t-s2{font-size:12.5px;fill:var(--mute)}
+.t-n{font-size:13px;font-weight:700}
+.t-b{font-weight:700}
+.t-l{font-size:20px;font-weight:700}
+.t-xl{font-size:32px;font-weight:700}
+.t-e{font-size:11.5px;fill:var(--mute)}
+.t-c{text-anchor:middle}
+.warn-t{fill:var(--warn);font-weight:700}
+.on-dark{fill:#fff}
+.f-rbc{fill:var(--rbc)}.f-deoxy{fill:var(--deoxy)}.f-old{fill:var(--old)}.f-nuc{fill:var(--nuc)}
+.f-stem{fill:var(--stem)}.f-baso{fill:var(--baso)}.f-baso2{fill:var(--baso2)}.f-poly{fill:var(--poly)}.f-orth{fill:var(--orth)}
+.f-lumen{fill:var(--lumen)}.f-plasma{fill:var(--plasma)}.f-bili{fill:var(--bili)}.f-mac{fill:var(--mac)}
+.f-epo{fill:var(--epo)}.f-brown{fill:var(--brown)}.f-alpha{fill:var(--alpha)}.f-beta{fill:var(--beta)}
+.f-heme{fill:var(--heme)}.f-fe{fill:var(--ink)}.f-o2{fill:var(--rbc)}.f-mute{fill:var(--mute)}.f-surf2{fill:var(--surf2)}
+.f-accent{fill:var(--accent)}.f-kid{fill:var(--kid)}.f-mucosa{fill:var(--mucosa)}.f-buffy{fill:var(--buffy)}.f-clay{fill:var(--clay)}
+.rbc-c{fill:#fff;opacity:.28}
+.rim{stroke:rgba(0,0,0,.18);stroke-width:1.2}
+.sh,.box,.box-mac,.box-fec,.nb{filter:url(#sh)}
+.chr{fill:#000;opacity:.22}
+.fat{fill:var(--surf);stroke:var(--line);stroke-width:1.5}
+.endo{fill:var(--nuc);opacity:.55}
+.bob{transform-box:fill-box;transform-origin:center}
+.on .bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(14px)}}
+.oldc{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3}
+.wall{fill:none;stroke:var(--deoxy);stroke-width:7}
+.macs{stroke:var(--nuc);stroke-width:2}
+.burst{fill:none;stroke:var(--warn);stroke-width:4;stroke-linecap:round}
+.box{fill:var(--surf2);stroke:var(--line);stroke-width:1.5}
+.box-mac{fill:var(--mac);stroke:var(--line);stroke-width:1.5}
+.box-fec{fill:var(--feces);stroke:var(--line);stroke-width:1.5}
+.arr{fill:none;stroke:var(--mute);stroke-width:2.5;marker-end:url(#ah)}
+.arr.dash{stroke-dasharray:5 5}
+.flow{stroke-dasharray:9 7;animation:dash 1.2s linear infinite}
+.ves-a{fill:none;stroke:var(--rbc);stroke-width:20;opacity:.22;stroke-linecap:round}
+.ves-v{fill:none;stroke:var(--deoxy);stroke-width:20;opacity:.22;stroke-linecap:round}
+.alv{fill:var(--lumen);stroke:var(--rbc);stroke-width:1.5;opacity:.9}
+.cellb{fill:var(--surf2);stroke:var(--line);stroke-width:1.5}
+.glass{fill:none;stroke:var(--glass);stroke-width:3}
+.tick{stroke:var(--mute);stroke-width:1.2}
+.nucleolus{fill:var(--stem);opacity:.8}
+.elb{fill:var(--surf);opacity:.92}
+.node{cursor:pointer}
+.node .nb{fill:var(--surf2);stroke:var(--line);stroke-width:2}
+.node.k-iron .nb{stroke:var(--heme)} .node.k-low .nb{stroke:var(--baso)} .node.k-high .nb{stroke:var(--rbc)} .node.k-poly .nb{stroke:var(--epo)} .node.k-root .nb{stroke:var(--accent);stroke-width:2.5}
+.node:hover .nb{fill:var(--surf)}
+.node:focus{outline:none}
+.node.sel .nb{fill:var(--surf);stroke:var(--accent);stroke-width:3.5}
+.node.right .nb{stroke:var(--ok);stroke-width:5}
+.node.wrong .nb{stroke:var(--warn);stroke-width:5}
+.nq{opacity:0}
+.quiz .node:not(.rev) .nl{opacity:0}
+.quiz .node:not(.rev) .nq{opacity:1}
+
+/* step engine */
+[data-k]{opacity:0}
+[data-k].on{opacity:1}
+.now{animation:pop .7s ease-out both}
+.dim{opacity:.18!important}
+.hot>rect,.hot>ellipse,.hot>path,.hot>circle,rect.hot,path.hot,ellipse.hot{stroke:var(--hl)!important;stroke-width:4.5px!important}
+.hot>path.arr,path.arr.hot{stroke:var(--mute)!important;stroke-width:2.5px!important}
+.hot>path.arr.thk{stroke-width:3.5px!important}
+.hot>g>rect.box{stroke:var(--hl)!important;stroke-width:3px!important}
+.predict-hide .now.lab,.predict-hide .now .lab{opacity:0!important}
+.sq,.stuck,.sq2,.drift,.driftL,.blink{transform-box:fill-box;transform-origin:center}
+.now .sq{animation:sq 4.2s ease-in-out both}
+.now .stuck{animation:stuck 3s ease-in both}
+.now .sq2{animation:sq2 3.6s ease-in-out both}
+.on .drift{animation:drift 1.8s ease-in infinite}
+.on .driftL{animation:driftL 1.8s ease-in infinite}
+.f-co2{fill:var(--mute)}
+.on .blink{animation:blink 1.6s ease-in-out infinite}
+.tubeG{transform-box:view-box;transform-origin:210px 230px}
+.tubeG.spin{animation:spin 1.6s cubic-bezier(.55,0,.25,1)}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+@keyframes dash{to{stroke-dashoffset:-16}}
+@keyframes sq{0%{transform:translateX(0)}30%{transform:translateX(150px)}42%{transform:translateX(215px) scale(1.55,.55)}70%{transform:translateX(400px) scale(1.55,.55)}82%{transform:translateX(470px)}100%{transform:translateX(560px)}}
+@keyframes stuck{0%{transform:translateX(0)}70%{transform:translateX(150px)}80%{transform:translateX(160px) scale(1.06,.9)}88%{transform:translateX(152px)}100%{transform:translateX(158px) scale(1.06,.9)}}
+@keyframes sq2{0%{transform:translateX(0)}35%{transform:translateX(42px)}48%{transform:translateX(70px) scale(1.7,.45)}62%{transform:translateX(92px) scale(1.7,.45)}74%{transform:translateX(112px)}100%{transform:translateX(150px)}}
+@keyframes drift{0%{transform:translateX(-18px);opacity:0}30%{opacity:1}100%{transform:translateX(26px);opacity:0}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes driftL{0%{transform:translateX(18px);opacity:0}30%{opacity:1}100%{transform:translateX(-26px);opacity:0}}
+@keyframes spin{to{transform:rotate(1080deg)}}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .flow{stroke-dasharray:none}
+}
+
+/* ---------- white blood cell additions ---------- */
+:root{--cyto:#F3DFE9;--ngran:#B98FC4;--eos:#E2572F;--basg:#383A96;--mono:#C3CDE8;--lymph:#A8C3EE;--bact:#3F8F4F;--paras:#B0703C;--hist:#D98E04;--tissue:#FCF3F5}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--cyto:#5B4556;--ngran:#C9A2D2;--eos:#F0703F;--basg:#8A8EF0;--mono:#4B5A7C;--lymph:#4D6896;--bact:#63C077;--paras:#C98B55;--hist:#F2B33D;--tissue:#241B22}
+}
+:root[data-theme="dark"]{--cyto:#5B4556;--ngran:#C9A2D2;--eos:#F0703F;--basg:#8A8EF0;--mono:#4B5A7C;--lymph:#4D6896;--bact:#63C077;--paras:#C98B55;--hist:#F2B33D;--tissue:#241B22}
+.f-cyto{fill:var(--cyto)}.f-ngran{fill:var(--ngran)}.f-eos{fill:var(--eos)}.f-basg{fill:var(--basg)}.f-mono{fill:var(--mono)}.f-lymph{fill:var(--lymph)}
+.f-bact{fill:var(--bact)}.f-paras{fill:var(--paras)}.f-hist{fill:var(--hist)}.f-tissue{fill:var(--tissue)}
+.strand,.horse{stroke:var(--nuc);fill:none;stroke-linecap:round}
+.worm{stroke:var(--paras);fill:none;stroke-width:10;stroke-linecap:round}
+.gcell{fill:var(--surf);stroke:var(--mute);stroke-width:1.5}
+.gnuc{fill:var(--mute);opacity:.3}
+.deadc{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:4 4}
+.ves-l{fill:none;stroke:var(--epo);stroke-width:20;opacity:.25;stroke-linecap:round}
+.brk{fill:none;stroke:var(--mute);stroke-width:2}
+.ring{fill:none;stroke:var(--hl);stroke-width:4}
+.hc{fill:none}
+.aby{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.field{fill:var(--lumen2);stroke:var(--glass);stroke-width:6}
+.band{fill:var(--okbg);stroke:var(--ok);stroke-width:1.5}
+.mig,.grow{transform-box:fill-box;transform-origin:center}
+.now .mig{animation:dia 4.4s ease-in-out both}
+.now .grow{animation:grow 2.8s ease-out both}
+@keyframes mig{0%{transform:translate(0,0)}38%{transform:translate(var(--mx),0)}52%{transform:translate(var(--mx),calc(var(--dy)*.28)) scale(.7,1.22)}66%{transform:translate(var(--mx),calc(var(--dy)*.5))}100%{transform:translate(var(--dx),var(--dy))}}
+@keyframes grow{from{transform:scale(.38)}to{transform:scale(1)}}
+.dbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:0 0 10px}
+.dbtns button{border-radius:12px;padding:10px 12px;font-weight:700;border-width:1.5px}
+.keyrow{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 4px}
+.keyrow figure{margin:0;text-align:center;font-size:.92rem;color:var(--mute);max-width:120px}
+.keyrow figure b{display:block;color:var(--ink)}
+.keyrow svg{width:76px;height:76px;display:block;margin:0 auto 4px}
+.rng{display:inline-block;position:relative;width:210px;height:12px;border-radius:6px;background:var(--surf);border:1px solid var(--line);vertical-align:middle;margin-right:8px}
+.rng i{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--ok)}
+.labt td.num,.labt th.num{text-align:right;font-variant-numeric:tabular-nums}
+
+.labgrid>*{min-width:0}
+#dTab{min-width:0;width:100%;max-width:520px}
+.labt td.num{white-space:nowrap}
+
+.endc{fill:var(--deoxy)}
+.chd{fill:var(--mute);opacity:.55}.chl{stroke:var(--mute);stroke-width:1;opacity:.3}
+@keyframes dia{0%{transform:translate(0,0)}30%,38%{transform:translate(var(--gx),var(--gy0))}48%{transform:translate(var(--gx),var(--gy1)) scale(.32,1.25)}58%{transform:translate(var(--gx),var(--gy2)) scale(1)}100%{transform:translate(var(--dx),var(--dy))}}
+.thru,.slide{transform-box:fill-box;transform-origin:center}
+.now .slide{animation:slide 1.8s ease-in-out both}
+@keyframes slide{from{transform:translate(var(--sx),var(--sy))}}
+.now .thru{animation:thru 3s ease-in-out both}
+@keyframes thru{0%,15%{transform:translate(0,0)}50%{transform:translate(0,var(--gy1)) scale(.32,1.3)}80%,100%{transform:translate(0,var(--gy2)) scale(1)}}
+.on .thru{transform:translate(0,var(--gy2))}
+
+.f-skin{fill:#F2C6B4}.skc{fill:#F7D6C8;stroke:#E0A994;stroke-width:1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .f-skin{fill:#6E4A40}:root:not([data-theme="light"]) .skc{fill:#80584C;stroke:#9C6E60}}
+:root[data-theme="dark"] .f-skin{fill:#6E4A40}:root[data-theme="dark"] .skc{fill:#80584C;stroke:#9C6E60}
+.burst{fill:var(--warn)}
+.box.trig{stroke:var(--accent);stroke-width:2.5}.box.histb{stroke:var(--hist);stroke-width:2.5}.box.sysb{stroke:var(--warn);stroke-width:2.5}
+.box.ring{stroke:var(--hl);stroke-width:3}
+
+
+/* ---------- platelet and hemostasis additions ---------- */
+:root{--plt:#A3AEEA;--pltg:#4A54A6;--mk:#DCE0F8;--col:#6E9A2E;--colL:#DCEBC2;--fib:#E3A21A;--thr:#E0456A;--adp:#C5E6EF;--pgi:#F9C3CC;--thrb:#F8CDD7;--fibb:#F8E2AA;--tpob:#C6EAE5;--pf3b:#E5D2EC;--sm:#E8917C;--smn:#C25A43;--ifl:#CFE5F7;--ser:#EED36A;--bru:#5D4B9A;--liv:#9C4A3A}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--plt:#8592D8;--pltg:#D3D8FF;--mk:#3B4170;--col:#A4CC63;--colL:#34421F;--fib:#F2B93E;--thr:#F2667F;--adp:#22525E;--pgi:#6A2A36;--thrb:#6A2639;--fibb:#5E4A1C;--tpob:#1D4A45;--pf3b:#4A3554;--sm:#9C5242;--smn:#7A3A2C;--ifl:#233F57;--ser:#C9AE4C;--bru:#8F7DD6;--liv:#B8644F}
+}
+:root[data-theme="dark"]{--plt:#8592D8;--pltg:#D3D8FF;--mk:#3B4170;--col:#A4CC63;--colL:#34421F;--fib:#F2B93E;--thr:#F2667F;--adp:#22525E;--pgi:#6A2A36;--thrb:#6A2639;--fibb:#5E4A1C;--tpob:#1D4A45;--pf3b:#4A3554;--sm:#9C5242;--smn:#7A3A2C;--ifl:#233F57;--ser:#C9AE4C;--bru:#8F7DD6;--liv:#B8644F}
+.f-plt{fill:var(--plt)}.f-pltg{fill:var(--pltg)}.f-mk{fill:var(--mk)}.f-col{fill:var(--col)}.f-colL{fill:var(--colL)}.f-fib{fill:var(--fib)}.f-thr{fill:var(--thr)}
+.f-sm{fill:var(--sm)}.f-ifl{fill:var(--ifl)}.f-ser{fill:var(--ser)}.f-liv{fill:var(--liv)}.f-bru{fill:var(--bru)}.f-ok{fill:var(--ok)}.f-warn{fill:var(--warn)}
+.box.bx-adp{fill:var(--adp)}.box.bx-pgi{fill:var(--pgi)}.box.bx-thr{fill:var(--thrb)}.box.bx-fib{fill:var(--fibb)}.box.bx-tpo{fill:var(--tpob)}.box.bx-pf3{fill:var(--pf3b)}.box.bx-sur{fill:var(--surf)}
+.box.bx-thr.big{stroke:var(--thr);stroke-width:3}
+.colf{fill:none;stroke:var(--col);stroke-width:3.2;stroke-linecap:round}
+.fibl{fill:none;stroke:var(--fib);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fibk{stroke:var(--thr);stroke-width:3.4;stroke-linecap:round}
+.smc{fill:var(--sm);stroke:var(--smn);stroke-width:1.2}
+.smn{fill:var(--smn);opacity:.55}
+.endB{fill:var(--mucosa);stroke:var(--deoxy);stroke-width:1}
+.pl{fill:var(--ok);font-weight:700;font-size:20px}.mi{fill:var(--warn);font-weight:700;font-size:20px}
+.inh{stroke:var(--warn);stroke-width:4;stroke-dasharray:9 6;fill:none}
+.arr.red{stroke:var(--warn);marker-end:url(#ahR)}
+.arr.pos{stroke:var(--accent);marker-end:url(#ahP)}
+.arr.thk{stroke-width:3.5}
+.chan{fill:none;stroke:var(--pltg);stroke-width:7;stroke-linecap:round;opacity:.35}
+.actin{stroke:var(--thr);stroke-width:2;fill:none;opacity:.75;stroke-linecap:round}
+.armc{fill:none;stroke:var(--mk);stroke-width:11;stroke-linecap:round}
+.vwf{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round}
+.rcp{fill:none;stroke:var(--epo);stroke-width:2;stroke-linecap:round}
+.tw{fill:none;stroke:var(--sm);stroke-width:16;stroke-linecap:round}
+.starb{fill:var(--pgi);opacity:.85}
+.tube{fill:var(--surf);stroke:var(--glass);stroke-width:3}
+.skinp{fill:#F3CDBE;stroke:#E0A994;stroke-width:1.5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .skinp{fill:#80584C;stroke:#9C6E60}}
+:root[data-theme="dark"] .skinp{fill:#80584C;stroke:#9C6E60}
+.pete{fill:#9E1B3B}
+.shrinkin,.fall,.pulse,.cut{transform-box:fill-box;transform-origin:center}
+.now .shrinkin{animation:shrinkin 2.8s ease-in-out both}
+@keyframes shrinkin{from{transform:scaleX(1.5)}}
+.on .fall{animation:fall 1.6s ease-in infinite}
+@keyframes fall{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.on .pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.now .cut{animation:cut 1.6s ease-out both}
+@keyframes cut{from{transform:translate(var(--cx,0px),var(--cy,-30px));opacity:0}}
+.halo{paint-order:stroke;stroke:var(--surf);stroke-width:4px;stroke-linejoin:round}
+.on:not(.now) .mig{transform:translate(var(--dx),var(--dy))}
+.tlab{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:20px;padding:20px;align-items:start}
+.tlab>*{min-width:0}
+.tlab svg{width:100%;height:auto;display:block}
+.tsel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:6px 0 14px}
+.tsel button{border-radius:12px;font-weight:700;text-align:left;padding:10px 12px}
+.tsel button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.clock{font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:880px){.tlab{grid-template-columns:1fr}}
+
+:root{--fch:#C27A00;--cach:#8E3FB0;--kch:#2E5FB8;--nach:#12803C;--atr:#F6D3CF;--atrOn:#EE8F86;--ven:#F1C2BE;--venOn:#E36F66;--myo:#F3D9D6;--srb:#E9DDF6;--paper:#FFF6F5;--grid2:#EEDAD7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fch:#FFC24A;--cach:#D59BFF;--kch:#7FA8FF;--nach:#4ADE80;--atr:#4A2C33;--atrOn:#A5454D;--ven:#55303A;--venOn:#B24B55;--myo:#4B3038;--srb:#3B2F52;--paper:#231A22;--grid2:#3A2A30}}
+:root[data-theme="dark"]{--fch:#FFC24A;--cach:#D59BFF;--kch:#7FA8FF;--nach:#4ADE80;--atr:#4A2C33;--atrOn:#A5454D;--ven:#55303A;--venOn:#B24B55;--myo:#4B3038;--srb:#3B2F52;--paper:#231A22;--grid2:#3A2A30}
+.ax{stroke:var(--mute);stroke-width:1.5}.grid{stroke:var(--grid2);stroke-width:1}
+.thrl{stroke:var(--hl);stroke-width:1.8;stroke-dasharray:7 6}
+.tr{fill:none;stroke:var(--rbc);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.tr.fch{stroke:var(--fch)}.tr.cach{stroke:var(--cach)}.tr.cach2{stroke:var(--cach);opacity:.6}.tr.kch{stroke:var(--kch)}.tr.nach{stroke:var(--nach)}
+.tr.faint{stroke:var(--line);stroke-width:2}.tr.dimtr{stroke:var(--mute);stroke-dasharray:4 5}.tr.inkT{stroke:var(--ink)}.tr.ghostT{stroke:var(--mute);stroke-dasharray:7 6;stroke-width:2}
+.bdg{fill:var(--ink)}.bdg.bf{fill:var(--fch)}.bdg.bc{fill:var(--cach)}.bdg.bc2{fill:var(--cach);opacity:.75}.bdg.bk{fill:var(--kch)}
+.dot{fill:var(--rbc)}.brk{fill:none;stroke:var(--mute);stroke-width:2}
+.paper{fill:var(--paper);stroke:var(--line)}
+.stim{stroke:var(--hl);stroke-width:3}
+.myo{fill:var(--myo);stroke:var(--rbc);stroke-width:1.5}.stri{stroke:var(--rbc);stroke-opacity:.25;stroke-width:2}.disc{fill:var(--rbc);opacity:.7}
+.gapj{fill:var(--hl);stroke:var(--ink);stroke-width:1}
+.pace{fill:var(--atrOn);stroke:var(--rbc);stroke-width:2}
+.ghost{fill:none;stroke:var(--mute);stroke-width:2.2;stroke-dasharray:6 5}.gdot{fill:var(--surf);stroke:var(--mute);stroke-width:2}
+.warnT{fill:var(--warn)}.caT{fill:var(--cach)}
+.bdgT{fill:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bdgT{fill:#15111B}}
+:root[data-theme="dark"] .bdgT{fill:#15111B}
+.fT{fill:var(--fch)}
+:root{--symp:#E58A9B}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--symp:#FBC4CE}}:root[data-theme="dark"]{--symp:#FBC4CE}
+.tr.symp2{stroke:var(--symp)}
+:root{--depo:#FBE98A;--e1:#F4A340;--e2:#F7C86A;--e3:#FBE3A8;--e4:#FDF1D2;--car:#EEB2A4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--depo:#6E5F1A;--e1:#A9631B;--e2:#8C6C24;--e3:#6E5D33;--e4:#5A5038;--car:#7E4840}}
+:root[data-theme="dark"]{--depo:#6E5F1A;--e1:#A9631B;--e2:#8C6C24;--e3:#6E5D33;--e4:#5A5038;--car:#7E4840}
+.depo{fill:var(--depo)}.hwall{fill:var(--surf)}.hline{fill:none;stroke:var(--ink);stroke-width:2}.hch{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.75}
+.hsep{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.75}.vess{fill:var(--surf);stroke:var(--ink);stroke-width:1.5}
+.cond0{fill:none;stroke:var(--hl);stroke-width:3;opacity:.55;stroke-linecap:round}.cond1{fill:none;stroke:var(--hl);stroke-width:4;stroke-linecap:round}
+.cond2{fill:none;stroke:var(--hl);stroke-width:6;stroke-linecap:round}
+.nd{stroke:var(--ink);stroke-width:1}.cond0n{fill:var(--hl);opacity:.6}.cond1n,.cond2n{fill:var(--hl)}.cond2n{stroke-width:2}
+.annl{stroke:var(--clay);stroke-width:12;stroke-linecap:round;opacity:.95}
+.eng{stroke:var(--ink);stroke-width:1.5}.eng.e1{fill:var(--e1)}.eng.e2{fill:var(--e2)}.ecarr{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.ecarr.d{stroke:var(--accent);marker-end:url(#mD)}.ecarr.c{stroke:var(--cach);marker-end:url(#mC)}.ecarr.k{stroke:var(--kch);marker-end:url(#mK)}.ecarr.huge{stroke-width:6}
+.memOn{fill:none;stroke:var(--accent);stroke-width:5;opacity:.75;stroke-linejoin:round}
+.ldot{fill:var(--ink)}.eng.e3{fill:var(--e3)}.eng.e4{fill:var(--e4)}.eng.car{fill:var(--car)}
+.wheel{fill:var(--surf);stroke:var(--ink);stroke-width:2}
+.rail{stroke:var(--mute);stroke-width:2}.trk{stroke:var(--mute);stroke-width:5;stroke-dasharray:4 14;animation:trk linear infinite}
+@keyframes trk{to{stroke-dashoffset:-36}}
+.rqh{margin:0 0 8px;font-weight:700}#rq2{margin-top:-4px}
+@media (prefers-reduced-motion:reduce){.trk{animation:none}}
+
+.race{padding:16px 18px}
+.rq{background:var(--surf2);border-left:4px solid var(--hl);border-radius:0 12px 12px 0;padding:10px 14px;margin-bottom:12px}
+.rq button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lanes{display:grid;gap:10px}
+.lane{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr) 92px;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 12px;border-left-width:6px}
+.lane.nor{border-left-color:var(--rbc)}.lane.sym{border-left-color:var(--symp)}.lane.par{border-left-color:var(--kch)}
+.ln b{display:block;line-height:1.25}.ln span{display:block;font-size:.85rem;color:var(--mute);line-height:1.3;margin-top:2px}
+.lcv2{position:relative;height:104px}.lcv2 canvas{position:absolute;inset:0;width:100%;height:100%}
+.lh{display:grid;justify-items:center;line-height:1.1}.lh .cnt{font-size:1.7rem;font-variant-numeric:tabular-nums}.lh span{font-size:.8rem;color:var(--mute)}
+.hb{width:40px;height:38px;transition:transform .12s ease-out}
+.nor .hb path{fill:var(--rbc)}.sym .hb path{fill:var(--symp)}.par .hb path{fill:var(--kch)}
+.hb.beat{transform:scale(1.3)}
+.rctl{margin-top:14px}.rctl select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}.rclock{font-variant-numeric:tabular-nums;color:var(--mute);min-width:7em}
+.rres{margin-top:16px;background:var(--surf2);border-radius:14px;padding:14px 18px}
+.rres h3{margin:0 0 10px;font-size:1.1rem}.rres p{margin:10px 0 0;max-width:72ch}
+.rrow{display:grid;grid-template-columns:minmax(140px,240px) minmax(0,1fr) 3em;gap:12px;align-items:center;margin:6px 0}
+.rrow span{font-size:.92rem}.rrow b{font-size:1.2rem;text-align:right;font-variant-numeric:tabular-nums}
+.rtrack{height:18px;background:var(--surf);border-radius:9px;overflow:hidden}.rtrack i{display:block;height:100%;border-radius:9px;transition:width 1s ease-out}
+.rrow.nor i{background:var(--rbc)}.rrow.sym i{background:var(--symp)}.rrow.par i{background:var(--kch)}
+.rres .good{color:var(--ok);font-weight:700}.rres .bad{color:var(--warn);font-weight:700}
+@media (max-width:700px){.lane{grid-template-columns:minmax(0,1fr) 70px}.lane .ln{grid-column:1/-1}.rrow{grid-template-columns:1fr 3em}.rrow span{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){.hb{transition:none}.hb.beat{transform:none;opacity:.6}.rtrack i{transition:none}}
+.xdot{fill:var(--surf);stroke-width:2.5;stroke:var(--rbc)}.xdot.symp2{stroke:var(--symp)}.xdot.kch{stroke:var(--kch)}.cT{fill:var(--cach)}.kT{fill:var(--kch)}.nT{fill:var(--nach)}
+.ann{fill:var(--clay);stroke:var(--mute);stroke-width:1.5}
+.xm{stroke:var(--warn);stroke-width:5;stroke-linecap:round;fill:none}
+.beatA{fill:var(--rbc)}.beatV{fill:var(--kch)}
+.atr{fill:var(--atr);stroke:var(--rbc);stroke-width:2}.ven{fill:var(--ven);stroke:var(--rbc);stroke-width:2}
+.atrOn{fill:var(--atrOn);opacity:.85}.venOn{fill:var(--venOn);opacity:.8}
+.sept{stroke:var(--rbc);stroke-width:5;opacity:.5}
+.vc{stroke:var(--mute);stroke-width:12;stroke-linecap:round;opacity:.5}
+.node{fill:var(--hl);stroke:var(--ink);stroke-width:2}
+.lead{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:3 3}
+.cond{fill:none;stroke:var(--hl);stroke-width:6;stroke-linecap:round}
+.pkf{fill:none;stroke:var(--hl);stroke-width:3;stroke-linecap:round}
+.band{fill:var(--hl);opacity:.16}
+.mark{stroke:var(--warn);stroke-width:2.5;stroke-dasharray:5 4}
+.chan{fill:var(--line);stroke:var(--mute);stroke-width:1.5}.chan.open{fill:var(--cach)}
+.cellb{fill:var(--myo);stroke:var(--rbc);stroke-width:2.5}
+.ttub{fill:var(--surf);stroke:var(--rbc);stroke-width:2.5}
+.srb{fill:var(--srb);stroke:var(--cach);stroke-width:2.5}
+.pump{fill:var(--surf);stroke:var(--kch);stroke-width:2.5}
+.arr.ca{stroke:var(--cach)}.arr.kk{stroke:var(--kch)}.arr.huge{stroke:var(--cach);stroke-width:5}
+.box.hotbox{fill:var(--rbc)}
+.stem{stroke:var(--ok);stroke-width:4}.bell{fill:var(--poly);stroke:var(--nuc);stroke-width:1}
+.box.bx-f{fill:var(--surf2);stroke:var(--fch);stroke-width:2.5}.box.bx-c{fill:var(--surf2);stroke:var(--cach);stroke-width:2.5}.box.bx-c2{fill:var(--surf2);stroke:var(--cach);stroke-width:2.5;stroke-dasharray:6 4}.box.bx-k{fill:var(--surf2);stroke:var(--kch);stroke-width:2.5}
+.box.sysb{fill:var(--surf2)}
+.lgrid{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr);gap:18px;padding:18px;align-items:stretch}
+.lctl .lh{font-weight:700;margin:4px 0 8px}
+.lctl .row button[aria-pressed="true"],.lctl .col button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lctl .col{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.srow{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:.85rem;color:var(--mute)}.srow input{width:100%;accent-color:var(--accent)}
+.ro2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.ro2>div{background:var(--surf2);border-radius:10px;padding:8px 10px}.ro2 span{display:block;font-size:.8rem;color:var(--mute)}.ro2 b{font-size:1.3rem}.ro2 .w{grid-column:1/-1}.ro2 .w b{font-size:1.05rem}
+.lcv{position:relative;min-height:440px}.lcv canvas{position:absolute;inset:0;width:100%;height:100%}
+.chain2{margin:14px 0 0;padding-left:1.2em}.chain2 li{margin:6px 0}
+.lctl select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink)}
+@media (max-width:880px){.lgrid{grid-template-columns:1fr}.lcv{min-height:420px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <h1>The cardiac cell</h1>
+    <p class="lede">Interactive class set: Cardiovascular system, lecture 1</p>
+    <nav class="nav" id="nav" aria-label="Modules"></nav>
+  </aside>
+  <main>
+    <div class="mhead">
+      <div>
+        <h2 id="mt"></h2>
+        <button id="bTest" class="primary" style="margin-top:12px">Test yourself</button>
+        <p class="ref" id="mref" hidden></p>
+      </div>
+      <div class="row"><button id="bIntro" title="Show what to do and the learning outcomes">Instructions</button><button id="bPresent" aria-pressed="false" title="Hide the module list for projection (Esc to exit)">Present</button></div>
+    </div>
+    <div class="scen" id="scen"></div>
+    <div class="stage" id="stage"></div>
+    <div class="panel" id="panel">
+      <div id="cap" aria-live="polite"></div>
+      <div class="ctrl" id="ctrl">
+        <label class="toggle" title="Hide labels and the explanation until you press Next, so the class can guess first"><input type="checkbox" id="pred"> Predict mode</label>
+        <span class="count stepbtn" id="count"></span>
+        <button id="bBack" class="stepbtn">Back</button>
+        <button id="bPlay" class="stepbtn">Play</button>
+        <button id="bNext" class="primary stepbtn">Next</button>
+      </div>
+    </div>
+    <div class="extra" id="extra"></div>
+    <footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:.95rem">Created By: <b style="color:var(--ink)">Dr. Khalid Abdul Majeed</b>, Department of Physiology, UVAS</footer>
+  </main>
+</div>
+<div class="modal" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT">
+  <div class="mcard">
+    <p class="mk" id="introN"></p>
+    <h2 id="introT"></h2>
+    <div class="mcols">
+      <section><h3>What to do</h3><ol id="introDo"></ol></section>
+      <section><h3>Intended learning outcomes</h3><p class="lead">By the end, students should be able to:</p><ul id="introLo"></ul></section>
+    </div>
+    <div class="mfoot"><button id="introGo" class="primary">Start</button></div>
+  </div>
+</div>
+<div class="modal" id="quiz" hidden role="dialog" aria-modal="true" aria-labelledby="qT">
+  <div class="mcard">
+    <div class="row" style="justify-content:space-between"><p class="mk" id="qProg"></p><button id="qClose">Close</button></div>
+    <h2 id="qT"></h2>
+    <div id="qBody"></div>
+    <div class="mfoot"><button id="qNext" class="primary">Next question</button></div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const CAP=s=>String(s).replace(/^([a-z])/,m=>m.toUpperCase());
+const T=(x,y,s,c='',a='')=>`<text x="${x}" y="${y}" class="t ${c}" ${a}>${/nocap/.test(c)?s:CAP(s)}</text>`;
+const R=(cx,cy,r,f='f-rbc',x='')=>`<g class="sh"><circle cx="${cx}" cy="${cy}" r="${r}" class="${f} rim ${x}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#rbcS)" pointer-events="none"/></g>`;
+const O=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#cellS)" pointer-events="none"/>`;
+const CELL=(cx,cy,r,f,nr,nx=0,ny=0)=>`<g class="sh"><circle cx="${cx}" cy="${cy}" r="${r}" class="${f} rim"/>${O(cx,cy,r)}</g>`+(nr?`<circle cx="${cx+nx}" cy="${cy+ny}" r="${nr}" class="f-nuc"/>${O(cx+nx,cy+ny,nr)}${GR(cx+nx,cy+ny,Math.max(3,Math.round(nr/3)),nr*.85,'chr')}`:'');
+const K=(k,inner,attr='')=>`<g data-k="${k}" ${attr}>${inner}</g>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-mute"/></marker>
+<linearGradient id="hbg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--baso)"/><stop offset=".45" style="stop-color:var(--poly)"/><stop offset="1" style="stop-color:var(--rbc)"/></linearGradient>
+<radialGradient id="rbcS" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".38" stop-color="#fff" stop-opacity=".16"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".86" stop-color="#000" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>
+<radialGradient id="cellS" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".26"/></radialGradient>
+<linearGradient id="lumG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--lumen)"/><stop offset=".5" style="stop-color:var(--lumen2)"/><stop offset="1" style="stop-color:var(--lumen)"/></linearGradient>
+<marker id="ahR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warn)"/></marker><marker id="ahP" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity=".18"/></filter></defs>`;
+const SV=(inner,vb='0 0 800 440',label='Diagram')=>`<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${DEFS}${inner}</svg>`;
+const BX=o=>`<g ${o.k?`data-k="${o.k}"`:''} ${o.tk?`data-t="${o.tk}"`:''}><rect x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" rx="10" class="${o.cls||'box'}"/>${T(o.x+o.w/2,o.y+(o.s?o.h/2-3:o.h/2+5),o.t,'t-c t-b')}${o.s?T(o.x+o.w/2,o.y+o.h/2+15,o.s,'t-c t-s',o.sk?`data-t="${o.sk}"`:''):''}${o.extra||''}</g>`;
+const A=(d,attr='',cls='arr flow')=>`<path d="${d}" class="${cls}" ${attr}/>`;
+
+/* ================= cardiac cell: shared helpers ================= */
+const f1=n=>(+n).toFixed(1);
+const PTH=(fn,t0,t1,X,Y,n=160)=>{let d='';for(let i=0;i<=n;i++){const t=t0+(t1-t0)*i/n;d+=(i?'L':'M')+f1(X(t))+' '+f1(Y(fn(t)));}return d;};
+const PTS=(pts)=>pts.map((p,i)=>(i?'L':'M')+f1(p[0])+' '+f1(p[1])).join('');
+const LN=(x1,y1,x2,y2,cls='ax')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
+const TR=(d,cls='tr')=>`<path d="${d}" class="${cls}"/>`;
+const BADGE=(x,y,n,cls='bdg')=>`<g><circle cx="${x}" cy="${y}" r="13" class="${cls}"/>${T(x,y+5,String(n),'t-c t-b bdgT nocap')}</g>`;
+const NOTE=(x,y,w,title,lines,cls='box')=>{const h=(title?38:16)+lines.length*19;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" class="${cls}"/>${title?T(x+14,y+24,title,'t-b'):''}${lines.map((l,i)=>T(x+14,y+(title?46:26)+i*19,l,'t-s')).join('')}`;};
+
+/* SA node action potential shape (model) */
+const REST=-65,THR=-40,PEAK=5,APLEN=0.26,UP=0.38;
+const gDrift=x=>x-0.7*Math.sin(Math.PI*x)/Math.PI;
+const driftV=x=>REST+(THR-REST)*gDrift(Math.min(1,Math.max(0,x)));
+function apV(t,v0=THR){const u=t/APLEN;if(u<UP)return v0+(PEAK-v0)*Math.sin(Math.PI/2*u/UP);const w=Math.min(1,(u-UP)/(1-UP));return PEAK-(PEAK-REST)*(1-Math.cos(Math.PI*w))/2;}
+function saTrace(drift){const cyc=drift+APLEN;return t=>{const tt=((t%cyc)+cyc)%cyc;return tt<drift?driftV(tt/drift):apV(tt-drift);};}
+
+/* event model of three pacemaker sites (relative rates only) */
+const DRIFT={sa:0.42,av:1.0,his:1.7,pk:2.4};
+const SITES=['sa','av','his','pk'];
+function makeSim(){
+  const S={t:0,mode:'normal',auto:0,ev:[],sites:{},hist:{sa:[],av:[],his:[],pk:[]},flash:{sa:-9,atria:-9,av:-9,his:-9,pk:-9,vent:-9},atria:[],vent:[],pacer:'SA node'};
+  SITES.forEach(k=>S.sites[k]={V:REST,x:0,mode:'drift',t:0,step:1,s5:0});
+  const fac=()=>S.auto>=0?1+S.auto:1+S.auto*0.45;
+  const rate=k=>1/DRIFT[k]*(k==='sa'?fac():1);
+  const silent=k=>k==='sa'&&S.mode==='safail';
+  function fire(k,spont,src){const s=S.sites[k];s.v0=s.V;s.mode='ap';s.t=0;s.x=0;s.step=3;S.flash[k]=S.t;
+    const from=spont?{sa:'SA node',av:'AV node',his:'Bundle of His',pk:'The ventricles themselves'}[k]:src;
+    if(k==='sa'){S.flash.atria=S.t;S.atria.push(S.t);S.ev.push({at:S.t+0.06,f:()=>act('av',from)});}
+    if(k==='av')S.ev.push({at:S.t+0.10,f:()=>act('his',from)});
+    if(k==='his')S.ev.push({at:S.t+0.03,f:()=>act('pk',from)});
+    if(k==='pk'){S.flash.vent=S.t;S.vent.push(S.t);S.pacer=from;}}
+  function act(k,src){const s=S.sites[k];if(s.mode==='drift'&&!silent(k))fire(k,false,src);}
+  function stepSite(k,dt){const s=S.sites[k];
+    if(silent(k)){s.V=REST+5;s.step=0;return;}
+    if(s.mode==='ap'){s.t+=dt;if(s.t>=APLEN){s.mode='drift';s.x=0;s.V=REST;s.step=5;s.s5=0.06;}else{s.V=apV(s.t,s.v0);s.step=s.t<UP*APLEN?3:4;}}
+    else{s.x+=rate(k)*dt;s.V=driftV(s.x);if(s.s5>0){s.s5-=dt;s.step=5;}else s.step=s.x>0.5?2:1;if(s.x>=1){s.V=THR;s.x=0;fire(k,true);}}}
+  S.step=(dt,keep=4)=>{let n=Math.min(400,Math.ceil(dt/0.004));const h=dt/n;
+    for(let i=0;i<n;i++){S.t+=h;S.ev.sort((a,b)=>a.at-b.at);while(S.ev.length&&S.ev[0].at<=S.t)S.ev.shift().f();
+      SITES.forEach(k=>{stepSite(k,h);S.hist[k].push([S.t,S.sites[k].V,S.sites[k].step,S.sites[k].x]);});}
+    if(keep)SITES.forEach(k=>{const a=S.hist[k];while(a.length&&a[0][0]<S.t-keep)a.shift();});
+    S.atria=S.atria.filter(x=>x>S.t-9);S.vent=S.vent.filter(x=>x>S.t-9);};
+  S.setMode=m=>{S.mode=m;S.ev=[];S.atria=[];S.vent=[];SITES.forEach(k=>{const s=S.sites[k];s.mode='drift';s.V=REST;s.x=0;s.step=1;});
+    S.pacer=m==='normal'?'SA node':'AV node';};
+  return S;}
+
+/* ================= Module 1: the pacemaker potential ================= */
+const MINI_SA=(x,y,w,h,drift,dur)=>{const X=t=>x+t/dur*w,Y=v=>y+h-(v+70)/85*h;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="paper"/>`+LN(x,Y(THR),x+w,Y(THR),'thrl')+TR(PTH(saTrace(drift),0,dur,X,Y,220));};
+const MINI_STABLE=(x,y,w,h)=>{const X=t=>x+t/1.2*w,Y=v=>y+h-(v+96)/132*h;const f=t=>ventV(t-0.4);return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" class="paper"/>`+TR(PTH(f,0,1.2,X,Y,300))+`<path d="M${f1(X(0.4))} ${y-4} v12" class="stim"/>`;};
+const CCELL=(x,y)=>`<rect x="${x}" y="${y}" width="96" height="70" rx="10" class="myo"/>${[18,34,50,66,82].map(d=>`<line x1="${x+d}" y1="${y+8}" x2="${x+d}" y2="${y+62}" class="stri"/>`).join('')}`;
+const M1A=SV(`
+ ${K('cells',`${[0,1,2,3].map(i=>CCELL(50+i*104,120)).join('')}${[1,2,3].map(i=>`<rect x="${42+i*104}" y="118" width="8" height="74" rx="3" class="disc"/>`).join('')}${T(258,60,'Contractile cells (about 99%)','t-c t-b')}`)}
+ ${K('gap',`${[1,2,3].map(i=>`<g>${[132,150,168].map(yy=>`<rect x="${40+i*104}" y="${yy}" width="12" height="7" rx="2" class="gapj"/>`).join('')}</g>`).join('')}${A('M254 98 L254 126','','arr')}${T(258,90,'Gap junctions link the cytosol of neighboring cells','t-c t-s')}`)}
+ ${K('wave',`${A('M60 222 H452','','arr flow thk pos')}${T(258,256,'Depolarizing current spreads from cell to cell','t-c t-b')}`)}
+ ${K('stable',`${MINI_STABLE(70,310,380,90)}${T(258,424,'Stable resting potential: Fires only when stimulated','t-c t-s')}`)}
+ ${K('auto',`<rect x="510" y="96" width="282" height="130" rx="14" class="box"/><ellipse cx="552" cy="161" rx="28" ry="22" class="pace"/>${T(594,128,'Autorhythmic cells','t-b')}${T(594,156,'Non-contractile','t-s')}${T(594,178,'Unstable membrane','t-s')}${T(594,200,'Potential drifts up','t-s')}${MINI_SA(540,310,220,90,0.42,1.7)}${T(650,424,'Drifts up to threshold, again and again','t-c t-s')}`)}
+ ${K('sa',`<rect x="510" y="236" width="282" height="58" rx="12" class="box ring"/>${T(651,259,'Fastest drift: The SA node','t-c t-b')}${T(651,280,'Right atrium, near the cranial vena cava','t-c t-s')}`)}
+`,'0 0 800 440','Contractile and autorhythmic cardiac muscle cells');
+
+const SAX=t=>80+t/1.1*400,SAY=v=>384-(v+75)*3.2,SAF=saTrace(0.42),T1=0.42,T2=0.42+UP*APLEN,T3=0.42+APLEN,T4=T3+0.42;
+const saSeg=(t0,t1)=>PTH(SAF,t0,t1,SAX,SAY,90);
+const ION=(x,y,s,c,anc='start')=>T(x,y,s,'t-b nocap '+c,`text-anchor="${anc}"`);
+const SBG=(t,dx,dy,n,cls)=>BADGE(f1(SAX(t)+dx),f1(SAY(SAF(t))+dy),n,cls);
+const M1B=SV(`
+ ${K('ax',`${LN(80,40,80,384)}${LN(80,384,480,384)}${LN(80,SAY(THR),480,SAY(THR),'thrl')}${LN(80,SAY(0),480,SAY(0),'grid')}
+   ${T(72,SAY(0)+5,'0 mV','t-s','text-anchor="end"')}${T(72,SAY(THR)+5,'−40','t-s nocap','text-anchor="end"')}${T(72,SAY(REST)+5,'−65','t-s nocap','text-anchor="end"')}
+   ${T(88,SAY(THR)-8,'Threshold','t-s')}${T(30,26,'SA node membrane potential','t-b')}<circle cx="${SAX(0)}" cy="${SAY(REST)}" r="5" class="dot"/>`)}
+ ${K('s1',TR(saSeg(0,0.21),'tr fch')+SBG(0.11,-4,-24,1,'bdg bf')+ION(SAX(0.08),SAY(SAF(0.08))+26,'Na⁺ in','fT'))}
+ ${K('s2',TR(saSeg(0.21,T1),'tr cach2')+SBG(0.30,-12,-26,2,'bdg bc2')+ION(SAX(0.27),SAY(SAF(0.27))+26,'Ca²⁺ in','cT'))}
+ ${K('s3',TR(saSeg(T1,T2),'tr cach')+SBG(0.47,-26,0,3,'bdg bc')+ION(SAX(0.43)-10,SAY(-20),'Ca²⁺ in','cT','end'))}
+ ${K('s4',TR(saSeg(T2,T3),'tr kch')+SBG(0.60,36,-4,4,'bdg bk')+ION(SAX(0.6)+54,SAY(-26),'K⁺ out','kT'))}
+ ${K('s5',`<circle cx="${SAX(T3)}" cy="${SAY(REST)}" r="5" class="dot"/>`+TR(saSeg(T3,T4),'tr fch')+SBG(T3+0.12,-4,-24,5,'bdg bf'))}
+ ${K('pp',`<path d="M80 400 v8 H${f1(SAX(T1))} v-8" class="brk"/>${T(f1(SAX(T1)-6),428,'Pacemaker potential','t-b','text-anchor="end"')}`)}
+ ${K('apb',`<path d="M${f1(SAX(T1)+3)} 400 v8 H${f1(SAX(T3))} v-8" class="brk"/>${T(f1(SAX(T1)+8),428,'Action potential','t-b')}`)}
+ ${K('c1',BX({x:500,y:14,w:290,h:66,t:'1  f-channels open',s:'Na⁺ in > K⁺ out: Slow depolarization',cls:'box bx-f'}))}
+ ${K('c2',BX({x:500,y:94,w:290,h:66,t:'2  T-type Ca²⁺ channels open',s:'Open at fairly negative potentials',cls:'box bx-c2'}))}
+ ${K('c3',BX({x:500,y:174,w:290,h:66,t:'3  L-type Ca²⁺ channels open',s:'At threshold: Ca²⁺ rushes in',cls:'box bx-c'}))}
+ ${K('c4',BX({x:500,y:254,w:290,h:66,t:'4  Slow K⁺ channels open',s:'K⁺ out: Back to about −65 mV',cls:'box bx-k'}))}
+ ${K('c5',BX({x:500,y:334,w:290,h:66,t:'5  K⁺ channels close',s:'Then the f-channels open again',cls:'box bx-f'}))}
+`,'0 0 800 440','SA node pacemaker potential and action potential with the channels involved');
+
+
+/* effect of altered autonomic activity on the SA node */
+const M1C=(()=>{const X=t=>90+t/1.72*440,Y=v=>372-(v+72)*3.9,c0=0.42+APLEN;
+ const first=t=>t<0.42?driftV(t/0.42):apV(t-0.42);
+ const next=d=>t=>{const u=t-c0;return u<d?driftV(u/d):(u<d+APLEN?apV(u-d):driftV((u-d-APLEN)/d));};
+ const br=(d,cls)=>TR(PTH(next(d),c0,c0+d+APLEN+0.08,X,Y,220),cls)+`<circle cx="${f1(X(c0+d))}" cy="${f1(Y(THR))}" r="5" class="xdot ${cls.split(' ')[1]||'nor'}"/>`;
+ const LG=(k,y,cls,dash,l1,l2)=>K(k,`<path d="M556 ${y-5} h36" class="${dash?'thrl':'tr '+cls}"/>${T(602,y,l1,'t-s2')}${l2?T(602,y+18,l2,'t-s2 nocap'):''}`);
+ return SV(`
+ ${K('ax',`${LN(90,30,90,384)}${LN(90,384,536,384)}${T(54,24,'Membrane potential (mV)','t-s')}${T(536,404,'Time','t-s','text-anchor="end"')}
+   ${LN(90,Y(THR),536,Y(THR),'thrl')}${LN(90,Y(0),536,Y(0),'grid')}
+   ${T(82,Y(0)+5,'0','t-s nocap','text-anchor="end"')}${T(82,Y(THR)+5,'−40','t-s nocap','text-anchor="end"')}${T(82,Y(REST)+5,'−65','t-s nocap','text-anchor="end"')}`)}
+ ${K('c0',TR(PTH(first,0,c0,X,Y,200)))}
+ ${K('sy',br(0.24,'tr symp2'))}
+ ${K('pa',br(0.66,'tr kch'))}
+ ${K('nn',br(0.42,'tr'))}
+ ${LG('lt',60,'',1,'Threshold value')}
+ ${LG('ln',100,'',0,'Normal activity')}
+ ${LG('ls',140,'symp2',0,'Increased sympathetic')}
+ ${LG('lp',180,'kch',0,'Increased parasympathetic')}
+ ${K('rule',`<rect x="556" y="250" width="236" height="62" rx="12" class="box ring"/>${T(570,276,'The threshold stays the same.','t-s')}${T(570,298,'Only the drift speed changes.','t-s')}`)}
+`,'0 0 800 440','Effect of altered autonomic activity on the SA node pacemaker potential');})();
+
+/* ================= Module 2: who sets the rhythm ================= */
+function rowTrace(x,y,w,h,fn,dur,lab,sub,cls='tr'){const X=t=>x+t/dur*w,Y=v=>y+h-(v+72)/88*h;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" class="paper"/>${LN(x,Y(THR),x+w,Y(THR),'thrl')}${TR(PTH(fn,0,dur,X,Y,500),cls)}${T(x-12,y+h/2-4,lab,'t-b','text-anchor="end"')}${sub?T(x-12,y+h/2+16,sub,'t-s','text-anchor="end"'):''}`;}
+const beatsIn=(drift,dur)=>{let n=0;for(let t=drift;t<dur;t+=drift+APLEN)n++;return n;};
+const M2A=SV(`
+ ${T(30,28,'Same 2.4 s of SA node activity under three conditions','t-b')}
+ ${K('n',rowTrace(250,46,470,104,saTrace(0.42),2.4,'Normal activity','')+T(735,104,beatsIn(0.42,2.4)+' APs','t-b nocap'))}
+ ${K('sy',rowTrace(250,172,470,104,saTrace(0.21),2.4,'More sympathetic','Steeper drift','tr cach')+T(735,230,beatsIn(0.21,2.4)+' APs','t-b nocap'))}
+ ${K('pa',rowTrace(250,298,470,104,saTrace(0.70),2.4,'More parasympathetic','Flatter drift','tr kch')+T(735,356,beatsIn(0.70,2.4)+' APs','t-b nocap'))}
+ ${K('lab',`${T(250,428,'Dashed line: Threshold. Count the action potentials (APs) in each row.','t-s')}`)}
+`,'0 0 800 440','SA node potential with normal, increased sympathetic and increased parasympathetic activity');
+
+const FITROW=(k,y,label,a,b,hot)=>K(k,`<rect x="30" y="${y}" width="740" height="44" rx="10" class="box"/>${T(46,y+28,label,'t-b')}${T(470,y+28,a,'t-c')}${T(660,y+28,b,'t-c '+(hot?'t-b':''))}`);
+const M2B=SV(`
+ ${K('case',`${NOTE(30,10,740,'Case: A fit animal at rest',['A physically active, well-trained animal has a lower resting heart rate than an inactive animal of the same kind.','It is healthy. What has changed, and why does it not need a higher rate?'],'box ring')}`)}
+ ${K('hdr',`${T(470,128,'Inactive animal','t-c t-b')}${T(660,128,'Fit animal','t-c t-b')}`)}
+ ${FITROW('r1',138,'Parasympathetic influence on the SA node','Normal','Increased',1)}
+ ${FITROW('r2',188,'Drift of the pacemaker potential','Normal slope','Flatter',1)}
+ ${FITROW('r3',238,'Resting heart rate','Normal','Lower',1)}
+ ${FITROW('r4',288,'Heart size and stroke volume','Normal','Larger',1)}
+ ${FITROW('r5',338,'Cardiac output at rest','About the same','About the same',0)}
+ ${FITROW('r6',388,'Room to raise the rate in exercise','Less','More',1)}
+`,'0 0 800 440','Case comparing an inactive and a fit animal');
+
+function simTraces(mode,T,warm=6){const s=makeSim();s.setMode(mode);s.step(warm,0);['sa','av','pk'].forEach(k=>s.hist[k]=[]);const t0=s.t;s.step(T,0);return {s,t0};}
+function histPath(h,t0,T,x,w,y,hgt){const X=t=>x+(t-t0)/T*w,Y=v=>y+hgt-(v+72)/88*hgt;return h.filter((_,i)=>i%2===0).map((p,i)=>(i?'L':'M')+f1(X(p[0]))+' '+f1(Y(p[1]))).join('');}
+function hierSVG(mode){const TT=3.0,{s,t0}=simTraces(mode,TT);const x=200,w=560;
+  const rows=[['sa','SA node',40],['av','AV node',170],['pk','Purkinje fiber',300]];
+  let out='';rows.forEach(([k,lab,y])=>{const Y=v=>y+100-(v+72)/88*100;
+    const inner=`<rect x="${x}" y="${y}" width="${w}" height="100" rx="8" class="paper"/>${LN(x,Y(THR),x+w,Y(THR),'thrl')}${TR(histPath(s.hist[k],t0,TT,x,w,y,100),(k==='sa'&&mode==='safail')?'tr dimtr':'tr')}${T(x-12,y+46,lab,'t-b','text-anchor="end"')}${T(x-12,y+66,k==='sa'?'Fastest drift':k==='av'?'Slower drift':'Slowest drift','t-s','text-anchor="end"')}${(k==='sa'&&mode==='safail')?T(x+w/2,y+40,'Silent','t-c t-b warnT'):''}`;
+    out+=K(k,inner);});
+  return {svg:out,s,t0,TT,x,w};}
+
+
+/* pacemaker hierarchy as a train: the fastest engine sets the speed */
+const WHEELS=(x,w,y)=>[0.2,0.5,0.8].map(f=>`<circle cx="${f1(x+w*f)}" cy="${y+46}" r="6" class="wheel"/>`).join('');
+const LOCO=(x,y,w,t,cls)=>`<path d="M${x+16} ${y} H${x+w} V${y+40} H${x} V${y+16} Z" class="eng ${cls}"/>${WHEELS(x,w,y)}${T(x+w/2+6,y+26,t,'t-c t-b')}`;
+const CAR=(x,y,w,t)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="5" class="eng car"/>${WHEELS(x,w,y)}${t?T(x+w/2,y+26,t,'t-c t-s nocap'):''}`;
+const TRACK=(x1,x2,y,dur)=>`<line x1="${x1}" y1="${y+54}" x2="${x2}" y2="${y+54}" class="rail"/><line x1="${x1}" y1="${y+54}" x2="${x2}" y2="${y+54}" class="trk" style="animation-duration:${dur}s"/>`;
+const SPEED=(x,y,t,cls='')=>`<path d="M${x-4} ${y+20} H${x-64}" class="arr ${cls}"/>${T(x-6,y+6,t,'t-b','text-anchor="end"')}`;
+const CARS=(y)=>CAR(556,y,80,'Contractile')+CAR(640,y,80,'Cells')+T(752,y+26,'…','t-c t-b nocap');
+const DERAIL=(x,y,w,t,cls,lab)=>`<g transform="rotate(-24 ${x+w/2} ${y+20})">${LOCO(x,y,w,t,cls)}</g>${T(x+w+14,y+30,lab,'t-b warnT')}`;
+const MTRAIN=SV(`
+ ${K('ra',`${T(100,24,'Normal heart','t-b')}${TRACK(100,722,40,0.5)}${SPEED(94,40,'Fastest')}${LOCO(100,40,110,'SA node','e1')}${LOCO(214,40,110,'AV node','e2')}${LOCO(328,40,110,'His bundle','e3')}${LOCO(442,40,110,'Purkinje','e4')}${CARS(40)}`)}
+ ${K('ra2',`<rect x="96" y="98" width="628" height="26" rx="8" class="box ring"/>${T(410,116,'The whole train goes at the speed of the SA node','t-c t-b')}`)}
+ ${K('rb',`${T(214,150,'SA node not working','t-b')}${TRACK(214,722,166,1.0)}${SPEED(208,166,'Slower')}${LOCO(214,166,110,'AV node','e2')}${LOCO(328,166,110,'His bundle','e3')}${LOCO(442,166,110,'Purkinje','e4')}${CARS(166)}${DERAIL(36,212,110,'SA node','e1','SA node “derailed”')}`)}
+ ${K('rule',`<rect x="205" y="318" width="390" height="36" rx="9" class="box ring"/>${T(400,342,'The further from the SA node, the slower','t-c t-b')}`)}
+`,'0 0 800 440','Train analogy of the pacemaker hierarchy');
+
+/* ================= Module 3: conduction system ================= */
+
+/* sectioned heart, local 400 x 400 coordinates */
+const HP={A:'M30 96 C22 142 24 178 45 205 L330 175 C342 140 336 98 302 74 C272 56 214 56 166 66 C138 54 92 54 62 68 C44 76 34 84 30 96 Z',
+ V:'M45 205 L330 175 C352 255 330 330 268 372 C210 405 120 390 72 330 C40 290 35 240 45 205 Z',
+ RA:'M54 100 C46 136 48 168 64 190 L162 180 L152 82 C122 74 80 80 54 100 Z',LA:'M174 78 L184 178 L312 165 C320 132 312 104 290 88 C262 76 212 74 174 78 Z',
+ RV:'M64 216 L166 206 C176 262 198 312 224 346 C170 362 112 348 82 312 C64 288 60 248 64 216 Z',LV:'M198 202 L313 190 C326 250 310 306 262 346 C232 310 210 262 198 202 Z',
+ SEP:'M181 196 C192 262 214 322 244 366',HIS:'M160 192 L181 208',RB:'M176 208 C182 262 202 316 236 356',LB:'M186 206 C198 262 220 318 252 358',
+ RPK:'M236 356 C170 380 100 350 74 300 C62 268 60 240 64 224',LPK:'M252 358 C298 336 322 290 318 214',
+ INA:'M74 76 C130 64 196 70 252 96',INN:'M66 90 C76 140 112 176 150 186',
+ TW:'M150 372 l-2 -16 M104 352 l-10 -10 M72 290 l-14 -2 M286 340 l12 8 M314 280 l14 2 M318 238 l14 -6'};
+const HDEF=p=>`<defs><clipPath id="${p}cA"><path d="${HP.A}"/></clipPath><clipPath id="${p}cV"><path d="${HP.V}"/></clipPath></defs>`;
+const HVES=`<rect x="40" y="0" width="32" height="76" class="vess"/><ellipse cx="56" cy="2" rx="16" ry="5" class="vess"/><rect x="40" y="290" width="32" height="108" class="vess"/><ellipse cx="56" cy="398" rx="16" ry="5" class="vess"/>
+ <rect x="300" y="86" width="84" height="18" class="vess"/><ellipse cx="384" cy="95" rx="5" ry="9" class="vess"/><rect x="300" y="112" width="84" height="18" class="vess"/><ellipse cx="384" cy="121" rx="5" ry="9" class="vess"/>`;
+const HFILL=`<path d="${HP.A}" class="hwall"/><path d="${HP.V}" class="hwall"/>`;
+const DEPO={1:p=>`<g clip-path="url(#${p}cA)"><circle cx="70" cy="90" r="82" class="depo"/></g>`,2:p=>`<path d="${HP.A}" class="depo"/>`,
+ 3:p=>`<g clip-path="url(#${p}cA)"><circle cx="38" cy="178" r="78" class="depo"/></g><g clip-path="url(#${p}cV)"><path d="M170 200 L198 198 C214 268 252 318 304 336 C294 372 272 392 240 396 C200 396 158 384 136 352 C150 300 164 250 170 200 Z" class="depo"/></g>`,4:p=>`<path d="${HP.V}" class="depo"/>`};
+const HLINE=`<path d="${HP.A}" class="hline"/><path d="${HP.V}" class="hline"/>${['RA','LA','RV','LV'].map(k=>`<path d="${HP[k]}" class="hch"/>`).join('')}<path d="M164 66 L172 190" class="hch"/><path d="${HP.SEP}" class="hsep"/>`;
+const HCOND=(c)=>`<path d="${HP.INA} ${HP.INN} ${HP.HIS} ${HP.RB} ${HP.LB} ${HP.RPK} ${HP.LPK} ${HP.TW}" class="${c}"/><ellipse cx="62" cy="80" rx="13" ry="8" class="nd ${c}n"/><ellipse cx="158" cy="186" rx="8" ry="11" class="nd ${c}n"/>`;
+const MINIH=(p,st,x,y,sc)=>`<g transform="translate(${x} ${y}) scale(${sc})">${HDEF(p)}${HVES}${HFILL}${DEPO[st](p)}${HLINE}${HCOND('cond1')}</g>`;
+const M3=(()=>{const G='translate(170 20)';const g=(inner)=>`<g transform="${G}">${inner}</g>`;
+ const lead=(d)=>`<path d="${d}" class="lead"/>`;
+ const big=K('big',`${g(HDEF('hb')+HVES+HFILL)}${K('dSA',g(DEPO[1]('hb')))}${K('dA',g(DEPO[2]('hb')))}${K('dAp',g(DEPO[3]('hb')))}${K('dV',g(DEPO[4]('hb')))}
+  ${g(HLINE+HCOND('cond0'))}
+  ${K('lab',`${T(282,136,'Right atrium','t-c t-e')}${T(415,146,'Left atrium','t-c t-e')}${T(300,262,'Right ventricle','t-c t-e')}${T(414,256,'Left ventricle','t-c t-e')}${T(226,436,'Caudal vena cava','t-c t-e')}${T(226,14,'Cranial vena cava','t-c t-e')}`)}
+  ${K('ann',`${g('<path d="M45 205 L330 175" class="annl"/>')}${T(590,214,'Annulus fibrosus','t-b')}${T(590,232,'Electrical insulator','t-s')}${lead('M584 214 L470 198')}`)}
+  ${K('sa',`${g('<ellipse cx="62" cy="80" rx="13" ry="8" class="nd cond2n"/>')}${T(150,52,'Sinoatrial','t-b','text-anchor="end"')}${T(150,70,'(SA) node','t-b nocap','text-anchor="end"')}${lead('M154 64 L222 94')}`)}
+  ${K('inp',`${g(`<path d="${HP.INA} ${HP.INN}" class="cond2"/>`)}${T(392,40,'Interatrial pathway','t-c t-b')}${lead('M384 46 L334 90')}<circle cx="333" cy="92" r="3.5" class="ldot"/>${T(160,146,'Internodal pathway','t-n','text-anchor="end"')}${lead('M163 144 L265 172')}<circle cx="267.5" cy="173" r="3.5" class="ldot"/>`)}
+  ${K('av',`${g('<ellipse cx="158" cy="186" rx="8" ry="11" class="nd cond2n"/>')}${T(150,200,'AV node','t-b','text-anchor="end"')}${T(150,218,'Delay ≈0.1 s','t-s','text-anchor="end"')}${lead('M154 204 L318 206')}`)}
+  ${K('his',`${g(`<path d="${HP.HIS} ${HP.RB} ${HP.LB}" class="cond2"/>`)}${T(590,150,'Bundle of His','t-b')}${T(590,168,'Left and right branches','t-s')}${lead('M584 154 L360 236')}`)}
+  ${K('pk',`${g(`<path d="${HP.RPK} ${HP.LPK} ${HP.TW}" class="cond2"/>`)}${T(590,330,'Purkinje fibers','t-b')}${lead('M584 326 L492 300')}`)}
+  ${K('sp',NOTE(6,282,160,'Purkinje fibers',['Small mammals:','Near endocardium.','Horses, cattle:','Deep, thick, fast.']))}`);
+ const cap=[['SA node fires','Right atrium first'],['Atria','Both depolarized'],['After the AV delay','Septum and apex first'],['Ventricles','All depolarized']];
+ const sum=K('sum',[0,1,2,3].map(i=>{const x=22+i*195;return MINIH('m'+i,i+1,x,40,0.42)+BADGE(x+14,36,i+1)+T(x+84,240,cap[i][0],'t-c t-b')+T(x+84,260,cap[i][1],'t-c t-s')+(i<3?A(`M${x+176} 120 h14`,'','arr'):'');}).join('')+`<rect x="70" y="300" width="660" height="40" rx="10" class="box ring"/>${T(400,326,'Depolarization of the atria is complete before the ventricles start','t-c t-b')}`);
+ return SV(big+sum,'0 0 800 440','Propagation of action potentials through the heart; depolarized areas are colored');})();
+
+
+/* ================= Module 4: contractile cell ================= */
+function ventV(t){if(t<-0.006||t>=0.25)return -90;if(t<0){const u=(t+0.006)/0.006;return -90+20*u*u;}if(t<0.002)return -70+100*Math.sin(Math.PI/2*t/0.002);if(t<0.02)return 12+18*Math.exp(-(t-0.002)/0.005);if(t<0.19){const u=(t-0.02)/0.17;return 12.5-12.5*u*u;}const w=(t-0.19)/0.06;return -(9.2*w+80.8*w*w*w);}
+function pK(t){if(t<0||t>0.25)return 1;const u=t/0.25;return 1-0.85*Math.sin(Math.PI*Math.pow(u,0.75));}
+function pNa(t){if(t<0)return 0.06;if(t<0.004)return 0.06+0.94*Math.sin(Math.PI*t/0.008);if(t<0.012)return 0.06+0.94*Math.exp(-(t-0.004)/0.002);return 0.06;}
+function pCa(t){if(t<0)return 0.05;if(t<0.04)return 0.05+0.9*Math.sin(Math.PI/2*t/0.04);if(t<0.23)return 0.95-0.5*(t-0.04)/0.19;if(t<0.25)return 0.45-0.4*(t-0.23)/0.02;return 0.05;}
+const M4A=(()=>{const x0=190,x1=770,T0=-0.08,T1=0.36,X=t=>x0+(t-T0)/(T1-T0)*(x1-x0);
+ const rows=[{f:ventV,lo:-100,hi:30,y0:22,y1:178,cls:'tr',n:'Membrane potential'},{f:pK,lo:0,hi:1.1,y0:196,y1:262,cls:'tr kch',n:'K⁺ permeability'},{f:pNa,lo:0,hi:1.1,y0:280,y1:346,cls:'tr nach',n:'Na⁺ permeability'},{f:pCa,lo:0,hi:1.1,y0:364,y1:420,cls:'tr cach',n:'Ca²⁺ permeability'}];
+ const Ys=rows.map(r=>v=>r.y1-(v-r.lo)/(r.hi-r.lo)*(r.y1-r.y0));
+ const W=[['g4a',T0,0],['g0',0,0.002],['g1',0.002,0.02],['g2',0.02,0.19],['g3',0.19,0.25],['g4b',0.25,T1]];
+ let ax='';rows.forEach((r,i)=>{ax+=LN(x0,r.y0,x0,r.y1)+LN(x0,r.y1,x1,r.y1)+T(x0-44,(r.y0+r.y1)/2,r.n.split(' ')[0],'t-b','text-anchor="end"')+T(x0-44,(r.y0+r.y1)/2+18,r.n.split(' ').slice(1).join(' '),'t-s','text-anchor="end"');
+   ax+=rows[0]===r?LN(x0,Ys[0](-70),x1,Ys[0](-70),'thrl')+T(x1,Ys[0](-70)-6,'Threshold','t-s','text-anchor="end"')+[0,-50,-100].map(v=>T(x0-4,Ys[0](v)+4,String(v).replace('-','−'),'t-e nocap','text-anchor="end"')).join('')+LN(x0,Ys[0](0),x1,Ys[0](0),'grid'):'';});
+ ax+=[0,0.1,0.2,0.3].map(t=>T(X(t),438,t+' s','t-c t-e nocap')).join('');
+ ax+=rows.map((r,i)=>TR(PTH(r.f,T0,T1,X,Ys[i],300),'tr faint')).join('');
+ const grp=W.map(([k,a,b])=>K(k,rows.map((r,i)=>TR(PTH(r.f,a,b,X,Ys[i],b-a<0.01?30:120),r.cls)).join(''))).join('');
+ const band=(k,a,b)=>K(k,`<rect x="${f1(X(a)-3)}" y="16" width="${f1(Math.max(8,X(b)-X(a)+6))}" height="408" rx="4" class="band"/>`);
+ const nums=[['n0',0.001,-20,'0',-16],['n1',0.008,30,'1',16],['n2',0.11,26,'2',0],['n3',0.22,-30,'3',18],['n4',0.29,-78,'4',0]].map(([k,t,v,s,dx])=>K(k,BADGE(X(t)+dx,Ys[0](v),s))).join('');
+ const ions=K('i0',T(X(0)-10,Ys[0](-52),'Na⁺ in fast','t-b nocap nT','text-anchor="end"'))+K('i2',T(X(0.1),Ys[0](-12),'Ca²⁺ in slow','t-c t-b nocap cT'))+K('i3',T(X(0.25)+10,Ys[0](-40),'K⁺ out fast','t-b nocap kT'));
+ return SV(`${band('b4a',T0,0)}${band('b0',0,0.002)}${band('b1',0.002,0.02)}${band('b2',0.02,0.19)}${band('b3',0.19,0.25)}${band('b4b',0.25,T1)}${K('ax',ax)}${grp}${nums}${ions}`,'0 0 800 440','Ventricular action potential and ion permeabilities');})();
+
+const M4B=(()=>{const x0=170,x1=760;
+ const sk=(t)=>t<0.002?-85+115*t/0.002:(t<0.004?30-115*(t-0.002)/0.002:-85);
+ const skF=t=>{const u=(t-0.006)/0.02;return u<0?0:u*Math.exp(1-u);};
+ const Xa=t=>x0+t/0.08*(x1-x0),Xb=t=>x0+t/0.32*(x1-x0);
+ const Ya=v=>110-(v+90)/125*80,Yfa=f=>190-f*60,Yb=v=>328-(v+90)/120*72,Yfb=f=>410-f*60;
+ const cF=t=>{const u=t-0.02;return u<0||u>0.27?0:Math.pow(Math.sin(Math.PI*u/0.27),2);};
+ return SV(`
+ ${K('a',`${T(30,22,'Skeletal muscle cell','t-b')}${T(x0-10,82,'Action','t-b','text-anchor="end"')}${T(x0-10,100,'potential','t-s','text-anchor="end"')}${T(x0-10,172,'Force','t-b','text-anchor="end"')}${LN(x0,192,x1,192)}${TR(PTH(sk,0,0.08,Xa,Ya,400))}${TR(PTH(skF,0,0.08,Xa,Yfa,200),'tr inkT')}${[0,0.02,0.04,0.06,0.08].map(t=>T(Xa(t),210,Math.round(t*1000)+' ms','t-c t-e nocap')).join('')}`)}
+ ${K('aref',`<rect x="${f1(Xa(0))}" y="30" width="${f1(Xa(0.004)-Xa(0))}" height="164" class="band"/><path d="M${f1(Xa(0.004))} 26 V194" class="mark"/>${T(Xa(0.004)+8,40,'End of refractory period: Before force develops','t-s')}`)}
+ ${K('b',`${T(30,240,'Cardiac muscle cell','t-b')}${T(x0-10,292,'Action','t-b','text-anchor="end"')}${T(x0-10,310,'potential','t-s','text-anchor="end"')}${T(x0-10,392,'Force','t-b','text-anchor="end"')}${LN(x0,412,x1,412)}${TR(PTH(t=>ventV(t-0.006),0,0.32,Xb,Yb,400))}${TR(PTH(cF,0,0.32,Xb,Yfb,200),'tr inkT')}${[0,0.1,0.2,0.3].map(t=>T(Xb(t),430,Math.round(t*1000)+' ms','t-c t-e nocap')).join('')}`)}
+ ${K('bref',`<rect x="${f1(Xb(0.006))}" y="248" width="${f1(Xb(0.246)-Xb(0.006))}" height="166" class="band"/><path d="M${f1(Xb(0.246))} 246 V414" class="mark"/>${T(Xb(0.246)-8,240,'End of refractory period: Almost the end of contraction','t-s','text-anchor="end"')}`)}
+`,'0 0 800 440','Refractory period and contraction in skeletal and cardiac muscle');})();
+
+/* ================= Module 5: Ca and force ================= */
+const CH=(x,y,v)=>`<rect x="${x}" y="${y}" width="${v?14:30}" height="${v?30:14}" rx="4" class="chan"/>`;
+const EA=(d,c)=>`<path d="${d}" class="ecarr ${c}"/>`;
+const M5A=SV(`
+ <defs>${[['mD','--accent'],['mC','--cach'],['mK','--kch']].map(([i,c])=>`<marker id="${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(${c})"/></marker>`).join('')}</defs>
+ <path d="M40 70 H150 V320 Q150 340 170 340 H190 Q210 340 210 320 V70 H760 V420 H40 Z" class="cellb"/>
+ <path d="M150 70 V320 Q150 340 170 340 H190 Q210 340 210 320 V70 Z" class="ttub"/>
+ ${T(180,362,'T-tubule','t-c t-s')}${T(48,44,'Extracellular fluid','t-s')}${T(752,412,'Cytosol','t-s','text-anchor="end"')}
+ ${CH(203,247,1)}${CH(455,63,0)}
+ <rect x="312" y="170" width="236" height="104" rx="16" class="srb"/>${T(430,212,'Sarcoplasmic reticulum','t-c t-b')}${T(430,238,'Phospholamban','t-c t-s')}
+ <rect x="330" y="316" width="200" height="34" rx="10" class="box"/>${T(430,339,'Ca²⁺ in the cytosol','t-c t-b')}
+ <rect x="370" y="372" width="120" height="32" rx="10" class="box"/>${T(430,394,'Contraction','t-c t-b')}
+ <rect x="666" y="62" width="28" height="16" rx="5" class="chan"/><circle cx="745" cy="70" r="13" class="pump"/>${T(745,74,'ATP','t-c t-e nocap')}
+ ${T(680,46,'Na⁺–Ca²⁺ antiporter','t-c t-e')}${T(745,24,'Ca²⁺-ATPase','t-c t-e')}
+ <circle cx="480" cy="274" r="13" class="pump"/>${T(480,278,'ATP','t-c t-e nocap')}
+ ${K('k1',`<path d="M40 70 H150 V320 Q150 340 170 340 H190 Q210 340 210 320 V70 H760" class="memOn"/><rect x="250" y="8" width="150" height="34" rx="10" class="box ring"/>${T(325,31,'Depolarization','t-c t-b')}${EA('M250 25 H180 V60','d')}${EA('M400 25 H470 V54','d')}`)}
+ ${K('k2',`${CH(203,247,1).replace('chan','chan open')}${CH(455,63,0).replace('chan','chan open')}${T(226,104,'Voltage-gated Ca²⁺ channels open','t-s')}`)}
+ ${K('k3',`${EA('M218 262 H304','c')}${EA('M470 80 V162','c')}${T(224,232,'Ca²⁺ in','t-b caT')}${T(224,250,'About 10%','t-s')}`)}
+ ${K('k4',`${EA('M380 276 V308','c huge')}${T(364,300,'About 90% released','t-s','text-anchor="end"')}<rect x="370" y="372" width="120" height="32" rx="10" class="box hotbox"/>${T(430,394,'Contraction','t-c t-b on-dark')}${EA('M430 352 V366','c')}`)}
+ ${K('k5',`${EA('M480 314 V291','k')}${T(496,300,'About 90% pumped back','t-s')}`)}
+ ${K('k6',`${EA('M532 333 H680 V84','k')}${EA('M680 210 H745 V88','k')}${T(548,368,'About 10% out','t-s')}`)}
+`,'0 0 800 440','Excitation–contraction coupling in a cardiac muscle cell');
+
+const FB=(k,x,y,w,t,cls='box')=>K(k,`<rect x="${x}" y="${y}" width="${w}" height="40" rx="10" class="${cls}"/>${T(x+w/2,y+25,t,'t-c t-b')}`);
+const M5B=SV(`
+ ${FB('b1',250,6,300,'Increased sympathetic activity','box ring')}
+ ${K('b2',`<rect x="40" y="58" width="340" height="40" rx="10" class="box"/>${T(210,83,'Norepinephrine from nerve endings','t-c t-b')}<rect x="420" y="58" width="340" height="40" rx="10" class="box"/>${T(590,83,'Epinephrine in the blood','t-c t-b')}${A('M330 46 L250 58','','arr')}${A('M470 46 L560 58','','arr')}`)}
+ ${K('b3',`<rect x="230" y="114" width="340" height="40" rx="10" class="box"/>${T(400,139,'Cardiac β₁-adrenergic receptors','t-c t-b')}${A('M210 98 L300 114','','arr')}${A('M590 98 L500 114','','arr')}`)}
+ ${K('b4',`<rect x="230" y="170" width="340" height="40" rx="10" class="box"/>${T(400,195,'cAMP ↑ (adenylyl cyclase)','t-c t-b nocap')}${A('M400 154 V168','','arr')}`)}
+ ${K('b5a',`<rect x="30" y="226" width="350" height="40" rx="10" class="box bx-c"/>${T(205,251,'Ca²⁺ channels phosphorylated','t-c t-b')}${A('M330 210 L250 226','','arr')}`)}
+ ${K('b6a',`<rect x="30" y="282" width="350" height="40" rx="10" class="box bx-c"/>${T(205,307,'Open longer: More Ca²⁺ enters','t-c t-b')}${A('M205 266 V280','','arr')}`)}
+ ${K('b7a',`<rect x="30" y="338" width="350" height="40" rx="10" class="box bx-c"/>${T(205,363,'More Ca²⁺-induced Ca²⁺ release','t-c t-b')}${A('M205 322 V336','','arr')}`)}
+ ${K('b8a',`<rect x="30" y="394" width="350" height="40" rx="10" class="box ring"/>${T(205,419,'More forceful contraction','t-c t-b')}${A('M205 378 V392','','arr')}`)}
+ ${K('b5b',`<rect x="420" y="226" width="350" height="40" rx="10" class="box bx-k"/>${T(595,251,'Phospholamban phosphorylated','t-c t-b')}${A('M470 210 L550 226','','arr')}`)}
+ ${K('b6b',`<rect x="420" y="282" width="350" height="40" rx="10" class="box bx-k"/>${T(595,307,'Ca²⁺ pumped back faster','t-c t-b')}${A('M595 266 V280','','arr')}`)}
+ ${K('b8b',`<rect x="420" y="394" width="350" height="40" rx="10" class="box ring"/>${T(595,419,'Shorter contraction','t-c t-b')}${A('M595 322 V392','','arr')}`)}
+`,'0 0 800 440','How sympathetic stimulation strengthens and shortens cardiac contraction');
+
+function caCurve(c,t){if(t<0.02)return 0;const u=t-0.02,r=1-Math.exp(-u/0.018);return c.A*r*Math.exp(-u/c.tau)*1.25;}
+function forceCurve(c){const out=[];let F=0;const dt=0.002;for(let t=0;t<=0.6;t+=dt){const ca=caCurve(c,t),d=ca*ca/(ca*ca+0.3025);F+=(d-F)*dt/0.045;out.push([t,F]);}return out;}
+const CONDS={normal:{A:1,tau:0.12,n:'Normal'},symp:{A:1.9,tau:0.07,n:'Sympathetic stimulation'},hica:{A:1.3,tau:0.12,n:'High extracellular Ca²⁺'},loca:{A:0.62,tau:0.12,n:'Low extracellular Ca²⁺'},digi:{A:1.3,tau:0.12,n:'Digitalis'}};
+const M5D=(()=>{const X=t=>470+t/0.6*290,Yf=f=>420-f*120;const fp=c=>forceCurve(c).map((p,i)=>(i?'L':'M')+f1(X(p[0]))+' '+f1(Yf(p[1]))).join('');
+ const fox=`<path d="M100 420 V170" class="stem"/>${[0,1,2,3,4].map(i=>`<path d="M100 ${200+i*44} q 22 6 26 30 q -14 8 -26 -2 z" class="bell"/><path d="M100 ${222+i*44} q -22 6 -26 30 q 14 8 26 -2 z" class="bell"/>`).join('')}${T(100,160,'Purple foxglove','t-c t-s')}`;
+ return SV(`
+ ${K('case',NOTE(30,8,740,'Case: A horse with heart failure',['It is treated with digitalis, a cardiac glycoside from the purple foxglove.','After an overdose, its heartbeats can be heard several meters away. Why?'],'box ring'))}
+ ${K('fox',fox)}
+ ${K('d1',`<rect x="180" y="128" width="250" height="40" rx="10" class="box"/>${T(305,153,'Digitalis','t-c t-b')}`)}
+ ${K('d2',`<rect x="180" y="190" width="250" height="56" rx="10" class="box bx-k"/>${T(305,213,'Slows Ca²⁺ removal','t-c t-b')}${T(305,234,'Ca²⁺ leaves the cytosol slowly','t-c t-s')}${A('M305 168 V188','','arr')}`)}
+ ${K('d3',`<rect x="180" y="268" width="250" height="40" rx="10" class="box bx-c"/>${T(305,293,'More Ca²⁺ stays available','t-c t-b')}${A('M305 246 V266','','arr')}`)}
+ ${K('d4',`<rect x="180" y="330" width="250" height="40" rx="10" class="box ring"/>${T(305,355,'Stronger contraction','t-c t-b')}${A('M305 308 V328','','arr')}`)}
+ ${K('curve',`${LN(470,420,760,420)}${LN(470,280,470,420)}${T(470,272,'Force of one beat','t-b')}<path d="${fp(CONDS.normal)}" class="tr ghostT"/><path d="${fp(CONDS.digi)}" class="tr"/>${T(760,300,'Digitalis','t-b','text-anchor="end"')}${T(760,320,'Dashed: Normal','t-s','text-anchor="end"')}`)}
+ ${K('use',NOTE(470,128,300,'Used in heart failure',['Threatening or established failure.','Digitalis increases the force of contraction.']))}
+ ${K('tox',`<rect x="180" y="390" width="250" height="40" rx="10" class="box sysb"/>${T(305,415,'Poisoning: Mainly in horses','t-c t-b')}`)}
+`,'0 0 800 440','Case: Digitalis treatment and poisoning in a horse');})();
+
+/* ================= live labs ================= */
+let LIVE=0;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function cfit(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return {c,w:r.width,h:r.height};}
+const FONT=(px,b)=>(b?'700 ':'')+px+'px "Atkinson Hyperlegible", system-ui, sans-serif';
+function liveLoop(my,cv,fn){let last=performance.now();const f=now=>{if(LIVE!==my||!cv.isConnected)return;const dt=Math.min(0.05,(now-last)/1000);last=now;fn(dt);requestAnimationFrame(f);};requestAnimationFrame(f);}
+
+function buildPaceLab(stage,extra){const my=++LIVE;const sim=makeSim();let run=true,speed=0.5;
+  stage.innerHTML=`<div class="lgrid"><div class="lctl">
+   <p class="lh">Condition</p><div class="row" id="lpM"><button data-m="normal" aria-pressed="true">Normal</button><button data-m="safail" aria-pressed="false">SA node fails</button></div>
+   <p class="lh" id="lpAL">Autonomic balance at the SA node</p><div class="srow"><span>Parasympathetic</span><input type="range" id="lpA" min="-100" max="100" value="0" step="5" aria-labelledby="lpAL"><span>Sympathetic</span></div>
+   <div class="ro2"><div><span>Atrial rate</span><b id="lpRA">…</b></div><div><span>Ventricular rate</span><b id="lpRV">…</b></div><div class="w"><span>Ventricles are paced by</span><b id="lpP">SA node</b></div></div>
+   <div class="row" style="margin-top:12px"><button id="lpRun" class="primary">Pause</button><label class="toggle">Speed <select id="lpS"><option value="1">1×</option><option value="0.5" selected>0.5×</option><option value="0.25">0.25×</option></select></label></div>
+   <div class="modebox" id="lpMode"></div>
+   <p class="note">Rates are relative to the normal SA node rate. The model shows the order of the rates (SA node, then AV node, then bundle of His, then Purkinje fibers), not species values.</p>
+  </div><div class="lcv" style="min-height:560px"><canvas id="lpC" aria-label="Scrolling membrane potential of SA node, AV node, bundle of His and Purkinje fiber, with SA node channel states"></canvas></div></div>`;
+  const MODE={normal:'<b>Normal.</b> The SA node reaches threshold first. Its impulse fires the AV node, the bundle of His and the Purkinje fibers before they reach threshold on their own.',
+   safail:'<b>SA node fails.</b> The AV node is no longer fired from above. It reaches threshold on its own and takes over as pacemaker, at a lower rate.'};
+  const showMode=m=>{$('#lpMode').innerHTML=MODE[m];};
+  extra.innerHTML=`<div class="info"><h3>Try this</h3><p>Move the slider to each end and watch the slope of the SA node trace. Then choose SA node fails, and read which site now paces the ventricles.</p></div>`;
+  showMode('normal');stage.querySelectorAll('#lpM button').forEach(b=>b.onclick=()=>{sim.setMode(b.dataset.m);showMode(b.dataset.m);stage.querySelectorAll('#lpM button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  $('#lpA').oninput=e=>sim.auto=e.target.value/100;$('#lpS').onchange=e=>speed=+e.target.value;
+  $('#lpRun').onclick=()=>{run=!run;$('#lpRun').textContent=run?'Pause':'Play';};
+  const rate=b=>{if(b.length<2)return 'Measuring…';const iv=b[b.length-1]-b[b.length-2];if(sim.t-b[b.length-1]>iv*1.8+0.5)return '—';return Math.round((DRIFT.sa+APLEN)/iv*20)*5+'%';};
+  const cv=$('#lpC'),W=3.2;sim.step(3.4);
+  liveLoop(my,cv,dt=>{if(run)sim.step(dt*speed,W+0.3);
+    $('#lpRA').textContent=sim.mode==='safail'?'—':rate(sim.atria);$('#lpRV').textContent=rate(sim.vent);$('#lpP').textContent=sim.pacer;
+    const {c,w,h}=cfit(cv),ink=css('--ink'),mute=css('--mute'),tr=css('--rbc'),hl=css('--hl');
+    c.fillStyle=css('--surf');c.fillRect(0,0,w,h);const L=150,Rr=w-12,chH=80,tH=(h-chH-24)/4,tx=t=>L+(t-(sim.t-W))/W*(Rr-L);
+    [['sa','SA node'],['av','AV node'],['his','Bundle of His'],['pk','Purkinje fiber']].forEach(([k,n],i)=>{const off=k==='sa'&&sim.mode==='safail';const y0=6+i*tH,y1=y0+tH-10,vy=v=>y1-(v+75)/95*(y1-y0);
+      c.fillStyle=css('--surf2');c.fillRect(L,y0,Rr-L,y1-y0);c.setLineDash([6,5]);c.strokeStyle=hl;c.lineWidth=1.5;c.beginPath();c.moveTo(L,vy(THR));c.lineTo(Rr,vy(THR));c.stroke();c.setLineDash([]);
+      c.fillStyle=ink;c.font=FONT(14,1);c.textAlign='left';c.textBaseline='top';c.fillText(n,8,y0+2);c.font=FONT(11);c.fillStyle=mute;c.textAlign='right';c.textBaseline='middle';c.fillText('−40',L-6,vy(THR));c.fillText('−65',L-6,vy(REST));c.fillText('0 mV',L-6,vy(0));
+      const a=sim.hist[k];c.strokeStyle=off?mute:tr;c.lineWidth=2.4;c.beginPath();let st=0;for(let j=0;j<a.length;j+=2){const x=tx(a[j][0]);if(x<L)continue;const y=vy(a[j][1]);st?c.lineTo(x,y):(c.moveTo(x,y),st=1);}c.stroke();
+      const age=sim.t-(k==='pk'?sim.flash.vent:sim.flash[k]);if(age>=0&&age<0.25){c.fillStyle=tr;c.globalAlpha=1-age/0.25;c.beginPath();c.arc(Rr-10,y0+12,7,0,7);c.fill();c.globalAlpha=1;}
+      if(off){c.fillStyle=mute;c.font=FONT(14,1);c.textAlign='center';c.fillText('Silent',(L+Rr)/2,vy(-25));}});
+    const cy0=6+4*tH+2,rh=(chH-8)/4,cols=[[1,'1 f',css('--fch'),1],[2,'2 Ca²⁺',css('--cach'),.5],[3,'3 Ca²⁺',css('--cach'),1],[4,'4 K⁺',css('--kch'),1]];
+    c.font=FONT(12,1);c.textAlign='left';c.fillStyle=ink;c.textBaseline='middle';c.fillText('SA node',8,cy0+10);c.font=FONT(11);c.fillStyle=mute;c.fillText('Open channels',8,cy0+26);
+    cols.forEach(([s,lab,col,al],r)=>{const y=cy0+r*rh;c.fillStyle=css('--surf2');c.fillRect(L,y+1,Rr-L,rh-3);c.fillStyle=mute;c.textAlign='right';c.fillText(lab,L-6,y+rh/2);c.globalAlpha=al;c.fillStyle=col;const a=sim.hist.sa;
+      for(let j=0;j<a.length-1;j++){const q=a[j][2];if(!(q===s||(s===1&&q===5)))continue;const x0=Math.max(L,tx(a[j][0])),x1=tx(a[j+1][0]);if(x1>L)c.fillRect(x0,y+2,x1-x0+0.6,rh-5);}c.globalAlpha=1;});});}
+
+function buildTetLab(stage,extra){const my=++LIVE;let t=0,run=true,rate=0,next=0,speed=0.25,tot=0,rej=0;const sk=[],cd=[],cdr=[],W=1.2,CDR=0.24;
+  stage.innerHTML=`<div class="lgrid"><div class="lctl">
+   <p class="lh">Stimulate both cells</p><div class="row"><button id="ltS" class="primary">Stimulate once</button></div>
+   <p class="lh">Repeat the stimulus</p><div class="row" id="ltR">${[0,2,4,8,20,40].map(r=>`<button data-r="${r}" aria-pressed="${r===0}">${r?r+' per s':'Off'}</button>`).join('')}</div>
+   <div class="row" style="margin-top:12px"><button id="ltRun">Pause</button><label class="toggle">Speed <select id="ltSp"><option value="0.5">0.5×</option><option value="0.25" selected>0.25×</option><option value="0.1">0.1×</option></select></label></div>
+   <div class="ask" id="ltMsg" style="margin-top:14px">Press Stimulate once. Then predict what will happen to each cell at 20 per second, and try it.</div>
+  </div><div class="lcv"><canvas id="ltC" aria-label="Scrolling recordings of action potentials and force in a skeletal and a cardiac muscle cell"></canvas></div></div>`;
+  extra.innerHTML=`<p class="note">Shaded areas show the absolute refractory period. ▼ marks a stimulus that started an action potential; ✕ marks one that arrived during the refractory period and was ignored. Time courses are teaching models.</p>`;
+  const stim=()=>{const ls=sk[sk.length-1];if(ls===undefined||t-ls>=0.004)sk.push(t);const lc=cd[cd.length-1];tot++;if(lc===undefined||t-lc>=CDR)cd.push(t);else{cdr.push(t);rej++;}};
+  $('#ltS').onclick=()=>{run=true;$('#ltRun').textContent='Pause';stim();};
+  stage.querySelectorAll('#ltR button').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;next=t;tot=0;rej=0;stage.querySelectorAll('#ltR button').forEach(x=>x.setAttribute('aria-pressed',x===b));run=true;$('#ltRun').textContent='Pause';});
+  $('#ltRun').onclick=()=>{run=!run;$('#ltRun').textContent=run?'Pause':'Play';};$('#ltSp').onchange=e=>speed=+e.target.value;
+  const skT=u=>u<0?0:(u/0.035)*Math.exp(1-u/0.035),cdT=u=>u<0||u>0.26?0:Math.pow(Math.sin(Math.PI*u/0.26),2);
+  const skF=x=>{let s=0;for(const a of sk)s+=skT(x-a-0.004);return 3.5*Math.tanh(s/3.5);},cdF=x=>{let s=0;for(const a of cd)s+=cdT(x-a-0.02);return s;};
+  const cdAP=x=>{for(let i=cd.length-1;i>=0;i--){const d=x-cd[i];if(d>=0)return d<0.3?ventV(d):-88;}return -88;};
+  let lastMsg='';const msg=()=>{let m;if(!sk.length&&!rate)m='Press Stimulate once. Then predict what will happen to each cell at 20 per second, and try it.';
+    else if(rate>=20)m=`Skeletal muscle: The twitches fuse into a sustained tetanic contraction. Cardiac muscle: ${rej} of ${tot} stimuli fell in the refractory period and were ignored, so every contraction is a single contraction that relaxes, and the heart can refill.`;
+    else if(rate>=4)m=`The skeletal twitches begin to sum, because their refractory period is very short. In cardiac muscle, stimuli that arrive too early are ignored (${rej} of ${tot} so far).`;
+    else m='One stimulus gives one twitch in each cell. Notice how much longer the cardiac action potential and contraction last.';
+    if(m!==lastMsg){lastMsg=m;$('#ltMsg').textContent=m;}};
+  const cv=$('#ltC');
+  liveLoop(my,cv,dt=>{if(run){t+=dt*speed;if(rate)while(next<=t){const k=t;t=next;stim();t=k;next+=1/rate;}const cut=t-W-0.6;[sk,cd,cdr].forEach(a=>{while(a.length&&a[0]<cut)a.shift();});}
+    msg();const {c,w,h}=cfit(cv),ink=css('--ink'),mute=css('--mute'),tr=css('--rbc');c.fillStyle=css('--surf');c.fillRect(0,0,w,h);
+    const L=118,Rr=w-12,tx=x=>L+(x-(t-W))/W*(Rr-L),ta=px=>t-W+(px-L)/(Rr-L)*W,H=h-24;const defs=[['Skeletal muscle','AP',.14],['','Force',.30],['Cardiac muscle','AP',.22],['','Force',.34]];let y=6;const R=[];defs.forEach(d=>{const rh=H*d[2];R.push([y+5,y+rh-5]);y+=rh;});
+    c.fillStyle=css('--surf2');sk.forEach(s=>{const a=tx(s);if(a>L)c.fillRect(a,R[0][0],2,R[1][1]-R[0][0]);});cd.forEach(s=>{const a=tx(s),b=tx(s+CDR);if(b>L)c.fillRect(Math.max(L,a),R[2][0],b-Math.max(L,a),R[3][1]-R[2][0]);});
+    R.forEach(([y0,y1],i)=>{c.strokeStyle=css('--line');c.lineWidth=1;c.beginPath();c.moveTo(L,y1);c.lineTo(Rr,y1);c.stroke();c.fillStyle=ink;c.font=FONT(13,1);c.textAlign='left';c.textBaseline='top';if(defs[i][0])c.fillText(defs[i][0],6,y0);c.font=FONT(11);c.fillStyle=mute;c.textBaseline='middle';c.fillText(defs[i][1],6,(y0+y1)/2+(defs[i][0]?10:0));});
+    const plot=(f,lo,hi,r,col)=>{const [y0,y1]=R[r];c.strokeStyle=col;c.lineWidth=2.2;c.beginPath();for(let px=L;px<=Rr;px++){const v=f(ta(px)),yy=y1-(v-lo)/(hi-lo)*(y1-y0);px===L?c.moveTo(px,yy):c.lineTo(px,yy);}c.stroke();};
+    c.strokeStyle=tr;c.lineWidth=2;c.beginPath();c.moveTo(L,R[0][1]);c.lineTo(Rr,R[0][1]);c.stroke();sk.forEach(s=>{const x=tx(s);if(x>=L){c.beginPath();c.moveTo(x,R[0][1]);c.lineTo(x+1,R[0][0]);c.lineTo(x+2.5,R[0][1]);c.stroke();}});
+    plot(skF,0,3.6,1,ink);plot(cdAP,-100,30,2,tr);plot(cdF,0,1.15,3,ink);
+    c.textAlign='center';c.textBaseline='middle';c.font=FONT(13,1);cd.forEach(s=>{const x=tx(s);if(x>=L){c.fillStyle=css('--hl');c.beginPath();c.moveTo(x-5,R[2][0]-4);c.lineTo(x+5,R[2][0]-4);c.lineTo(x,R[2][0]+4);c.fill();}});cdr.forEach(s=>{const x=tx(s);if(x>=L){c.fillStyle=css('--warn');c.fillText('✕',x,R[2][0]+2);}});
+    c.fillStyle=mute;c.font=FONT(11);c.textAlign='right';c.textBaseline='top';c.fillText('Time →',Rr,h-18);});}
+
+function buildForceLab(stage,extra){const my=++LIVE;let cur='normal';
+  const CH={normal:['An action potential opens Ca²⁺ channels, and Ca²⁺-induced Ca²⁺ release follows.','Cytosolic Ca²⁺ rises, but normally not to the level that gives maximum force.'],
+   symp:['Norepinephrine and epinephrine act on β₁-receptors; cAMP rises.','Phosphorylated Ca²⁺ channels stay open longer, so more Ca²⁺ enters and more is released.','Phosphorylated phospholamban speeds Ca²⁺ pumping back into the sarcoplasmic reticulum.','Result: A stronger and shorter contraction.'],
+   hica:['More Ca²⁺ diffuses into the cell with each action potential.','More Ca²⁺ is released from the sarcoplasmic reticulum.','Result: A stronger contraction.'],
+   loca:['Less Ca²⁺ diffuses into the cell with each action potential.','Less Ca²⁺ is released from the sarcoplasmic reticulum.','Result: A weaker contraction.'],
+   digi:['Digitalis slows the removal of Ca²⁺ from the cytosol.','More Ca²⁺ stays available to the contractile proteins.','Result: A stronger contraction.']};
+  stage.innerHTML=`<div class="lgrid"><div class="lctl"><p class="lh">Choose a condition</p><div class="col" id="lfB">${Object.entries(CONDS).map(([k,v])=>`<button data-c="${k}" aria-pressed="${k==='normal'}">${v.n}</button>`).join('')}</div><ol class="chain2" id="lfT"></ol></div><div class="lcv" style="min-height:360px"><canvas id="lfC" aria-label="Cytosolic calcium and force of one beat for the chosen condition compared with normal"></canvas></div></div>`;
+  extra.innerHTML=`<p class="note">Dashed curves show the normal beat. The curves are teaching models: They show the direction of each change, not its exact size.</p>`;
+  const cv=$('#lfC');
+  const draw=()=>{if(LIVE!==my||!cv.isConnected)return;$('#lfT').innerHTML=CH[cur].map(x=>`<li>${x}</li>`).join('');
+    const {c,w,h}=cfit(cv),ink=css('--ink'),mute=css('--mute');c.fillStyle=css('--surf');c.fillRect(0,0,w,h);const L=100,Rr=w-14,mid=h/2,tx=t=>L+t/0.6*(Rr-L);
+    [['Cytosolic Ca²⁺',10,mid-8,1.6,css('--cach'),0],['Force',mid+8,h-26,1,css('--rbc'),1]].forEach(([n,y0,y1,hi,col,i])=>{c.strokeStyle=css('--line');c.lineWidth=1;c.beginPath();c.moveTo(L,y0);c.lineTo(L,y1);c.lineTo(Rr,y1);c.stroke();c.fillStyle=ink;c.font=FONT(13,1);c.textAlign='left';c.textBaseline='top';n.split(' ').forEach((s,j)=>c.fillText(s,8,y0+j*16));
+      const vy=v=>y1-v/hi*(y1-y0);if(i){c.setLineDash([3,4]);c.strokeStyle=mute;c.beginPath();c.moveTo(L,vy(1));c.lineTo(Rr,vy(1));c.stroke();c.setLineDash([]);c.font=FONT(11);c.fillStyle=mute;c.textAlign='right';c.textBaseline='middle';c.fillText('Maximum',L-6,vy(1));}
+      const dr=(k,dash,cc)=>{c.strokeStyle=cc;c.lineWidth=dash?2:3;c.setLineDash(dash?[7,6]:[]);c.beginPath();if(!i){for(let x=L;x<=Rr;x++){const v=caCurve(CONDS[k],(x-L)/(Rr-L)*0.6);x===L?c.moveTo(x,vy(v)):c.lineTo(x,vy(v));}}else forceCurve(CONDS[k]).forEach(([t,F],j)=>j?c.lineTo(tx(t),vy(F)):c.moveTo(tx(t),vy(F)));c.stroke();c.setLineDash([]);};
+      if(cur!=='normal')dr('normal',1,mute);dr(cur,0,col);});
+    c.fillStyle=mute;c.font=FONT(11);c.textAlign='right';c.textBaseline='alphabetic';c.fillText('One beat. Time →',Rr,h-6);};
+  stage.querySelectorAll('#lfB button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;stage.querySelectorAll('#lfB button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+  requestAnimationFrame(draw);const ro=new ResizeObserver(draw);ro.observe(cv);}
+
+
+/* ---------- the autonomic race: three SA nodes side by side ---------- */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function buildAutoRace(stage,extra){const my=++LIVE;const RACE=10;
+  const L=[{n:'Normal',s:'Normal sympathetic and parasympathetic activity',d:0.42,col:'--rbc',k:'nor'},
+           {n:'Increased sympathetic activity',s:'Steeper pacemaker potential',d:0.24,col:'--symp',k:'sym'},
+           {n:'Increased parasympathetic activity',s:'Flatter pacemaker potential',d:0.66,col:'--kch',k:'par'}];
+  const HEART='<svg class="hb" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C4 19 0 12 4 6C8 1 14 3 16 8C18 3 24 1 28 6C32 12 28 19 16 28Z"/></svg>';
+  stage.innerHTML=`<div class="race">
+   <div class="rq" id="rq1"><p class="rqh">Predict 1: All three SA nodes start together. Which one will fire most often in ${RACE} seconds?</p>
+    <div class="row" id="rqB1">${shuf([0,1,2]).map(i=>`<button data-i="${i}" aria-pressed="false">${L[i].n}</button>`).join('')}</div></div>
+   <div class="rq" id="rq2" hidden><p class="rqh">Predict 2: Which one will fire least often?</p>
+    <div class="row" id="rqB2">${shuf([0,1,2]).map(i=>`<button data-i="${i}" aria-pressed="false">${L[i].n}</button>`).join('')}</div></div>
+   <div class="lanes">${L.map((l,i)=>`<div class="lane ${l.k}"><div class="ln"><b>${l.n}</b><span>${l.s}</span></div>
+     <div class="lcv2"><canvas aria-label="${l.n}: SA node membrane potential, with a gauge filling towards threshold"></canvas></div>
+     <div class="lh">${HEART}<b class="cnt" id="cnt${i}">0</b><span>beats</span></div></div>`).join('')}</div>
+   <p class="note" style="margin:8px 0 0">Each gauge shows the membrane potential of one SA node. The dashed line is the threshold (about −40 mV), the same in all three. Every time a gauge reaches it, an action potential fires and the heart beats.</p>
+   <div class="row rctl"><button class="primary" id="rGo">Start the ${RACE}-second race</button><span class="rclock" id="rClk">0.0 of ${RACE} s</span>
+    <label class="toggle">Speed <select id="rSp"><option value="1">1×</option><option value="0.5" selected>0.5×</option><option value="0.25">0.25×</option></select></label></div>
+   <div class="rres" id="rRes" hidden aria-live="polite"></div></div>`;
+  extra.innerHTML='';
+  const lanes=L.map((l,i)=>({...l,x:0,mode:'drift',t:0,V:REST,v0:THR,hist:[],beats:0,cv:stage.querySelectorAll('.lane canvas')[i],hb:stage.querySelectorAll('.lane .hb')[i]}));
+  let T=0,run=false,done=false,speed=0.5,pred=null,pred2=null;
+  const reset=()=>{T=0;done=false;lanes.forEach((z,i)=>{z.x=0;z.mode='drift';z.t=0;z.V=REST;z.hist=[[0,REST]];z.beats=0;$('#cnt'+i).textContent='0';});$('#rRes').hidden=true;$('#rClk').textContent=`0.0 of ${RACE} s`;};
+  const beat=z=>{z.beats++;z.hb.classList.add('beat');setTimeout(()=>z.hb.classList.remove('beat'),160);};
+  function stepLane(z,h){if(z.mode==='ap'){z.t+=h;if(z.t>=APLEN){z.mode='drift';z.x=0;z.V=REST;}else z.V=apV(z.t,z.v0);}
+    else{z.x+=h/z.d;z.V=driftV(z.x);if(z.x>=1){z.v0=THR;z.mode='ap';z.t=0;z.x=0;z.V=THR;beat(z);}}}
+  function finish(){run=false;done=true;$('#rGo').textContent='Run the race again';
+    const mx=Math.max(...lanes.map(z=>z.beats)),win=lanes.findIndex(z=>z.beats===mx);
+    const mn=Math.min(...lanes.map(z=>z.beats)),lose=lanes.findIndex(z=>z.beats===mn);let fb='';
+    if(pred!==null)fb+=pred===win?`<p class="good">Predict 1 correct: ${L[pred].n.toLowerCase()} fired most often.</p>`:`<p class="bad">Predict 1: You chose ${L[pred].n.toLowerCase()}. Look again at which gauge filled fastest.</p>`;
+    if(pred2!==null)fb+=pred2===lose?`<p class="good">Predict 2 correct: ${L[pred2].n.toLowerCase()} fired least often.</p>`:`<p class="bad">Predict 2: You chose ${L[pred2].n.toLowerCase()}. Look again at which gauge filled slowest.</p>`;
+    $('#rRes').innerHTML=`<h3>Beats in ${RACE} seconds</h3>${lanes.map(z=>`<div class="rrow ${z.k}"><span>${z.n}</span><div class="rtrack"><i style="width:0%" data-w="${(z.beats/mx*100).toFixed(1)}"></i></div><b>${z.beats}</b></div>`).join('')}${fb}
+      <p>Increased sympathetic activity makes the SA node depolarize more rapidly towards threshold, so it fires more often and the heart rate rises. Increased parasympathetic activity slows the drift towards threshold, so it fires less often and the heart rate falls. In all three, the threshold is the same.</p>`;
+    $('#rRes').hidden=false;requestAnimationFrame(()=>$('#rRes').querySelectorAll('.rtrack i').forEach(i=>i.style.width=i.dataset.w+'%'));}
+  stage.querySelectorAll('#rqB1 button').forEach(b=>b.onclick=()=>{pred=+b.dataset.i;stage.querySelectorAll('#rqB1 button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#rq2').hidden=false;});
+  stage.querySelectorAll('#rqB2 button').forEach(b=>b.onclick=()=>{pred2=+b.dataset.i;stage.querySelectorAll('#rqB2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  $('#rGo').onclick=()=>{if(done||T===0)reset();if(run){run=false;$('#rGo').textContent='Continue the race';}else{run=true;$('#rGo').textContent='Pause';}};
+  $('#rSp').onchange=e=>speed=+e.target.value;
+  reset();
+  const W=3;
+  liveLoop(my,lanes[0].cv,dt=>{
+    if(run){let h=dt*speed;if(T+h>RACE)h=RACE-T;const n=Math.max(1,Math.ceil(h/0.004)),q=h/n;
+      for(let i=0;i<n;i++){T+=q;lanes.forEach(z=>{stepLane(z,q);z.hist.push([T,z.V]);});}
+      lanes.forEach((z,i)=>{while(z.hist.length&&z.hist[0][0]<T-W-0.2)z.hist.shift();$('#cnt'+i).textContent=z.beats;});
+      $('#rClk').textContent=`${T.toFixed(1)} of ${RACE} s`;if(T>=RACE-1e-9)finish();}
+    const ink=css('--ink'),mute=css('--mute'),hl=css('--hl'),surf2=css('--surf2');
+    lanes.forEach(z=>{const {c,w,h}=cfit(z.cv),col=css(z.col);c.clearRect(0,0,w,h);
+      const vy=v=>h-8-(v+72)/84*(h-16),gx=6,gw=30;
+      c.fillStyle=surf2;c.beginPath();c.roundRect(gx,6,gw,h-12,8);c.fill();
+      c.save();c.beginPath();c.roundRect(gx,6,gw,h-12,8);c.clip();c.fillStyle=col;c.globalAlpha=z.mode==='ap'?1:0.75;c.fillRect(gx,vy(z.V),gw,h);c.restore();c.globalAlpha=1;
+      const tx0=gx+gw+14,Wl=Math.min(W,Math.max(1.2,(w-tx0)/200)),tx=t=>tx0+(t-(Math.max(T,Wl)-Wl))/Wl*(w-tx0-6);
+      c.setLineDash([6,5]);c.strokeStyle=hl;c.lineWidth=1.6;c.beginPath();c.moveTo(gx-3,vy(THR));c.lineTo(w-4,vy(THR));c.stroke();c.setLineDash([]);
+            c.strokeStyle=col;c.lineWidth=2.6;c.beginPath();let st=0;for(const [t,v] of z.hist){const x=tx(t);if(x<tx0)continue;st?c.lineTo(x,vy(v)):(c.moveTo(x,vy(v)),st=1);}c.stroke();});
+  });}
+
+/* ================= modules ================= */
+const MODS=[
+{id:'kinds',g:'Cardiac muscle cells',title:'Two kinds of cardiac cell',scen:{
+ kinds:{label:'Two kinds of cardiac cell',svg:M1A,steps:[
+  {on:['cells'],cap:'About 99% of cardiac muscle cells are contractile. Like skeletal muscle cells, they have a stable resting membrane potential and must be stimulated before they generate an action potential.'},
+  {on:['gap'],cap:'Where two cardiac muscle cells meet, protein channels called gap junctions connect their cytosol. Electric current can pass directly from one cell to the next.',q:'What connects the cytosol of neighboring cardiac muscle cells?',o:['Gap junctions','Chemical synapses','Motor end plates','Tight junctions that block current'],a:'Gap junctions are protein channels that let depolarizing current pass from cell to cell.'},
+  {on:['wave'],cap:'So when one cell depolarizes, the action potential spreads from muscle cell to muscle cell, and each cell contracts.',q:'How does an action potential spread through cardiac muscle?',o:['From cell to cell through gap junctions','Along a separate nerve fiber to each cell','Only through the blood','Through the extracellular fluid as a hormone'],a:'Depolarizing current passes directly through the gap junctions.'},
+  {on:['stable'],cap:'In a contractile cell the resting potential is stable. It stays there until an impulse from a neighboring cell brings it to threshold.'},
+  {on:['auto'],cap:'The remaining non-contractile cells are autorhythmic. After an action potential their membrane potential is not stable but slowly drifts up towards threshold, so they generate action potentials on their own.',q:'What is special about autorhythmic cardiac cells?',o:['Their membrane potential drifts up to threshold on its own','They contract more strongly than other cells','They have no ion channels','They are found only in the ventricles'],a:'This is why the heart can beat with no input from nerves.'},
+  {on:['sa'],cap:'The drift is fastest in a small cluster of cells in the wall of the right atrium, near the entry of the cranial vena cava: The sinoatrial (SA) node.',q:'Where is the SA node?',o:['In the right atrium, near the entry of the cranial vena cava','At the apex of the left ventricle','In the interventricular septum','In the wall of the aorta'],a:'Its cells depolarize faster than any other autorhythmic cells.'}]}}},
+
+{id:'pace',g:'Excitation of the heart',title:'The pacemaker potential',scen:{
+ cycle:{label:'Generation of action potentials in the SA node',svg:M1B,steps:[
+  {on:['ax'],cap:'Right after an action potential, the membrane potential of an SA node cell is about −65 mV. The threshold for a new action potential is about −40 mV.'},
+  {on:['s1','c1'],cap:'At −65 mV, f-channels (“funny” channels) open. They let both Na⁺ and K⁺ through, but much more Na⁺ flows in than K⁺ flows out. The membrane slowly depolarizes.',q:'Why do open f-channels depolarize the SA node membrane?',o:['Much more Na⁺ flows in than K⁺ flows out','They let only K⁺ out of the cell','They pump Ca²⁺ out of the cell','They close all other channels'],a:'The f-channels are permeable to both Na⁺ and K⁺, but the inward Na⁺ current dominates.'},
+  {on:['s2','c2'],cap:'As the membrane becomes less negative, the f-channels gradually close and Ca²⁺ channels that open at fairly negative potentials (T-type, transient) let Ca²⁺ in. Depolarization towards threshold continues.'},
+  {on:['s3','c3'],cap:'At threshold, a second type of Ca²⁺ channel opens (L-type, long-lasting). Ca²⁺ rushes in and produces the steep upstroke of the action potential. Na⁺ helps the pacemaker potential, but not the action potential itself.',q:'Which ion carries the upstroke of the SA node action potential?',o:['Ca²⁺','Na⁺','K⁺','Cl⁻'],a:'In the SA node both the pacemaker potential and the action potential depend on Ca²⁺.'},
+  {on:['s4','c4'],cap:'At the peak the Ca²⁺ channels close and slow K⁺ channels open. K⁺ flows out and repolarizes the membrane back to about −65 mV.',q:'What repolarizes the SA node membrane?',o:['K⁺ flowing out through slow K⁺ channels','Na⁺ flowing in through f-channels','Ca²⁺ flowing in','The Na⁺–K⁺ pump alone'],a:'Opening of the slow K⁺ channels returns the membrane to about −65 mV.'},
+  {on:['s5','c5'],cap:'At −65 mV the K⁺ channels close and the f-channels open again. A new pacemaker potential starts, and the cycle repeats for as long as the animal lives.'},
+  {on:['pp','apb'],cap:'The slow drift is called the pacemaker potential. In the SA node both the pacemaker potential and the action potential are Ca²⁺-dependent.',q:'What is the pacemaker potential?',o:['The slow drift of the membrane potential towards threshold','The steep upstroke of the action potential','The stable resting potential of a contractile cell','The plateau of the ventricular action potential'],a:'It brings the SA node cell to threshold again and again.'}]},
+ alt:{label:'Altered autonomic activity',svg:M1C,steps:[
+  {on:['ax','c0','lt'],cap:'The cells of the SA node repeat the same sequence throughout life: The membrane potential drifts to threshold, an action potential is generated, the membrane potential drifts to threshold again, and so on.'},
+  {on:['nn','ln'],cap:'With normal sympathetic and parasympathetic activity, the next pacemaker potential reaches threshold after the usual time, and the next action potential follows.'},
+  {on:['sy','ls'],cap:'Increased activity in the sympathetic nerve fibers to the heart makes the SA node depolarize more rapidly towards threshold. Threshold is reached sooner, so action potentials come more often and the heart rate rises.',q:'How does increased sympathetic activity change the pacemaker potential?',o:['It makes the drift towards threshold faster','It lowers the threshold value','It makes the action potential taller','It stops the drift completely'],a:'The steeper pacemaker potential reaches threshold sooner.'},
+  {on:['pa','lp'],cap:'Increased parasympathetic activity has the opposite effect. It slows the drift of the membrane potential towards threshold, so threshold is reached later and the heart rate falls.',q:'How does increased parasympathetic activity reduce the heart rate?',o:['By slowing the drift of the membrane potential towards threshold','By raising the threshold value','By blocking the AV node completely','By making the action potential longer'],a:'A flatter pacemaker potential takes longer to reach threshold.'},
+  {on:['rule'],cap:'Although the heart can beat regularly without nervous input, the autonomic nervous system adjusts the heart rate in this way: It changes how fast the SA node drifts towards threshold.',q:'What does the autonomic nervous system change at the SA node?',o:['The rate of drift of the pacemaker potential','The threshold value','The resting potential of contractile cells','The number of gap junctions'],a:'High parasympathetic activity slows the drift. High sympathetic activity speeds it up.'}]},
+ auto1:{label:'Effect of the autonomic nervous system',build:buildAutoRace}}},
+
+{id:'rhythm',g:'Excitation of the heart',title:'Who sets the rhythm?',scen:{
+ fit:{label:'Case: A fit animal',svg:M2B,steps:[
+  {on:['case'],cap:'Case: A physically active, well-trained animal has a lower resting heart rate than an inactive animal of the same kind, yet it is healthy. Discuss what might have changed.'},
+  {on:['hdr','r1','r2'],cap:'In active individuals the parasympathetic influence on the SA node is increased. The pacemaker potential drifts more slowly, so the resting heart rate is lower.',q:'Why does a fit animal have a low resting heart rate?',o:['Parasympathetic influence on the SA node is increased','The SA node has stopped working','Sympathetic activity at rest is increased','The AV node has taken over as pacemaker'],a:'A slower drift of the pacemaker potential means fewer beats per minute.'},
+  {on:['r3'],cap:'The resting heart rate is therefore lower than in an inactive animal.'},
+  {on:['r4'],cap:'Regular physical exercise also increases the size of the heart and its stroke volume. The slower rate gives a longer diastole, with ample time to refill.'},
+  {on:['r5'],cap:'Because each beat pumps more, cardiac output at rest is about the same as in an inactive animal.',q:'Why is the fit animal’s cardiac output at rest normal despite the low heart rate?',o:['Its stroke volume is larger','Its blood is more viscous','Its AV node delay is shorter','Its arteries are narrower'],a:'Regular exercise increases heart size and stroke volume.'},
+  {on:['r6'],cap:'Very high heart rates impair the filling of the ventricles. Starting from a low rate, the fit animal can increase its cardiac output more before the rate becomes critically high.'}]},
+ hier:{label:'The pacemaker hierarchy',svg:MTRAIN,steps:[
+  {on:['ra'],cap:'Every autorhythmic tissue can set a rhythm of its own. Think of each one as an engine of the same train: The SA node is the fastest, then the AV node, then the bundle of His, and the Purkinje fibers are the slowest. The contractile cells are the cars.'},
+  {on:['ra2'],cap:'The whole train goes at the speed of the fastest engine. The SA node reaches threshold first, and its impulse fires the slower sites before they reach threshold themselves. So the SA node sets the heart rate.',q:'Why does the AV node not set the heart rate in a healthy heart?',o:['The SA node impulse fires it before it reaches threshold on its own','It has no pacemaker potential','It is insulated from the atria','It fires faster than the SA node'],a:'The SA node reaches threshold first, and its impulse resets the slower sites.'},
+  {on:['rb'],cap:'If the SA node stops working, the next fastest tissue, the AV node, takes over as pacemaker. The heart still beats, but at a lower rate.',q:'If the SA node stops working, what usually takes over as pacemaker?',o:['The AV node','The Purkinje fibers at a faster rate','Nothing: The heart stops','The left atrium'],a:'The AV node has the next fastest rate.'},
+  {on:['rule'],cap:'The further away from the SA node action potentials are generated, the lower the heart rate.',q:'Which statement about the pacemaker hierarchy is correct?',o:['The further from the SA node a site is, the lower its rate','The Purkinje fibers have the fastest rate','All sites have the same rate','The ventricles have no autorhythmic cells'],a:'This is why the SA node normally sets the rhythm.'}]},
+ live:{label:'Live model',build:buildPaceLab}}},
+
+{id:'cond',g:'Excitation of the heart',title:'The conduction system',svg:M3,scen:{main:{label:'Propagation through the heart',steps:[
+  {on:['big','lab'],cap:'Within the atria, and within the ventricles, action potentials spread from cell to cell through gap junctions. The heart thus has two electrically coupled systems: One in the atria and one in the ventricles.'},
+  {on:['ann'],cap:'Between them lies the annulus fibrosus, the fibrous skeleton of the heart: four connected rings of connective tissue to which the valves are attached. It is an electrical insulator.',q:'What is the electrical role of the annulus fibrosus?',o:['It insulates the atria from the ventricles','It speeds conduction from atria to ventricles','It generates the heart’s rhythm','It connects the two atria'],a:'Only the bundle of His passes through it.'},
+  {on:['sa','dSA'],cap:'An action potential starts in the SA node, in the wall of the right atrium near the cranial vena cava, and spreads from cell to cell. Depolarized areas are colored.'},
+  {off:['dSA'],on:['dA','inp'],cap:'The depolarization spreads over both atria, and they contract. Two specialized pathways speed it up: The interatrial pathway carries it to the left atrium, and the internodal pathway carries it to the AV node.',q:'Which part of the heart is depolarized first?',o:['The atria','The apex of the ventricles','The base of the ventricles','The interventricular septum'],a:'The impulse starts in the SA node, in the wall of the right atrium.'},
+  {on:['av'],cap:'The AV node lies at the base of the right atrium, near the septum, just above the annulus fibrosus. Its cells are small, with few gap junctions, so conduction is slow. In a medium-sized mammal the impulse needs about 0.1 s to pass through the AV node into the ventricles.',q:'Why is the AV node delay useful?',o:['The atria can finish contracting before the ventricles start','It lets the ventricles contract before the atria','It protects the SA node from the ventricles','It lengthens the ventricular action potential'],a:'This optimizes the filling of the ventricles.'},
+  {on:['his'],cap:'From the AV node the impulse passes into the bundle of His, the only electrical pathway through the annulus fibrosus. The bundle divides into left and right bundle branches that run along the interventricular septum.'},
+  {off:['dA'],on:['pk','dAp'],cap:'The bundle branches continue as Purkinje fibers. These are wide cells that conduct very fast: In large mammals about ten times faster than ordinary contractile cells. Depolarization of the atria is complete before depolarization of the ventricles begins.',q:'Why do Purkinje fibers conduct so fast?',o:['They are wide cells','They have no gap junctions','They are autorhythmic','They are surrounded by the annulus fibrosus'],a:'Their large diameter gives a high conduction velocity.'},
+  {off:['dAp'],on:['dV'],cap:'The whole ventricular muscle is depolarized almost at the same time, which builds up a high pressure. The muscle near the apex contracts slightly before the muscle near the base. Because the valves lie at the base, this favors emptying of the ventricles.',q:'Why does it help that the apex contracts first?',o:['Blood is pushed towards the valves at the base','It lets the atria refill','It keeps the AV valves open','It slows conduction in the septum'],a:'The blood leaves the ventricles through valves close to the base.'},
+  {on:['sp'],cap:'In small mammals the Purkinje fibers end near the endocardium. In large species such as horses and cattle they penetrate deep into the muscle and are thicker, so conduction is faster than in cats and rabbits.',q:'How do the Purkinje fibers of horses and cattle differ from those of small mammals?',o:['They penetrate deeper and are thicker, so they conduct faster','They end near the endocardium','They are absent','They conduct more slowly'],a:'Thicker Purkinje fibers conduct action potentials faster.'},
+  {off:['big'],on:['sum'],cap:'Revision: The four stages in order. The atria are depolarized first. After the delay in the AV node, the ventricles are depolarized, starting at the septum and the apex.',q:'In which order is the heart depolarized?',o:['Right atrium near the SA node, both atria, then septum and apex, then all ventricular muscle','Apex, base, then the atria','Both ventricles, then both atria','Left atrium, right atrium, then the ventricles all at once'],a:'Depolarization of the atria is complete before the ventricles start.'}]}}},
+
+{id:'cell',g:'Contraction of the heart',title:'The contractile cell',scen:{
+ ap:{label:'Action potential',svg:M4A,steps:[
+  {on:['ax','b4a','g4a','n4'],cap:'Phase 4, rest. The membrane is much more permeable to K⁺ than to Na⁺ or Ca²⁺, so the resting potential is close to the K⁺ equilibrium potential. It is stable until an impulse arrives.',q:'Which ion mainly determines the resting membrane potential of a contractile cell?',o:['K⁺','Na⁺','Ca²⁺','Cl⁻'],a:'At rest the permeability is much higher for K⁺ than for Na⁺ and Ca²⁺.'},
+  {off:['b4a'],on:['b0','g0','n0','i0'],cap:'Phase 0. An impulse from neighboring cells brings the membrane to threshold. Na⁺ permeability rises strongly but briefly, and Na⁺ rushes in: Rapid depolarization.',q:'What causes the rapid depolarization (phase 0) of a contractile cell?',o:['A strong, brief rise in Na⁺ permeability','Opening of f-channels','A rise in K⁺ permeability','Ca²⁺ release from the sarcoplasmic reticulum'],a:'This differs from the SA node, where Ca²⁺ carries the upstroke.'},
+  {off:['b0'],on:['b1','g1','n1'],cap:'Phase 1. The Na⁺ channels quickly inactivate, and the membrane starts to repolarize.'},
+  {off:['b1'],on:['b2','g2','n2','i2'],cap:'Phase 2, the plateau. Voltage-gated Ca²⁺ channels stay open, and K⁺ permeability is low. Inflow of Ca²⁺ (plus some Na⁺) balances outflow of K⁺, so the membrane stays depolarized.',q:'What keeps the membrane depolarized during the plateau (phase 2)?',o:['Ca²⁺ inflow balancing K⁺ outflow','Na⁺ inflow through fast Na⁺ channels','A very high K⁺ permeability','The Na⁺–K⁺ pump'],a:'The Ca²⁺ channels lack the rapid inactivation of the Na⁺ channels.'},
+  {off:['b2'],on:['b3','g3','n3','i3'],cap:'Phase 3. K⁺ channels, opened by the earlier depolarization after a delay, let K⁺ out faster than Ca²⁺ enters. The membrane repolarizes.'},
+  {off:['b3'],on:['b4b','g4b'],cap:'Back to phase 4. A high K⁺ permeability holds the resting potential until the next impulse arrives.'},
+  {off:['b4b'],cap:'In mammals of human size the contractile cells stay depolarized for 0.2–0.3 s. A skeletal muscle action potential lasts only 1–2 ms.',q:'How long does a ventricular action potential last in a mammal of human size?',o:['0.2–0.3 s','1–2 ms','About 3 s','About 30 s'],a:'A skeletal muscle action potential lasts only 1–2 ms.'}]},
+ ref:{label:'Refractory period',svg:M4B,steps:[
+  {on:['a'],cap:'In a skeletal muscle cell the action potential lasts only 1–2 ms. The force of contraction develops afterwards.'},
+  {on:['aref'],cap:'Its refractory period is very short and ends before the force develops. A new stimulus can start a new contraction before the first has ended, so contractions sum, and frequent stimulation gives tetanic contraction.',q:'Why can skeletal muscle produce tetanic contractions?',o:['Its refractory period ends before the force develops','Its action potential lasts 0.3 s','It has no refractory period at all','It is autorhythmic'],a:'Repeated stimuli can start new contractions that sum.'},
+  {on:['b'],cap:'In a cardiac muscle cell the long depolarization lasts almost as long as the contraction itself.'},
+  {on:['bref'],cap:'The absolute refractory period of cardiac muscle lasts almost as long as the contraction, and the latent period is also relatively long. The next contraction cannot appear before the preceding one has decayed.',q:'Why can heart muscle not produce tetanic contractions?',o:['Its absolute refractory period lasts almost as long as the contraction','Its action potential lasts only 1–2 ms','It has no Ca²⁺ channels','It is not stimulated by nerves'],a:'The long depolarization gives a long absolute refractory period.'},
+  {on:[],cap:'Tetanic contraction would be incompatible with the pumping function of the heart, because the heart must relax in order to be refilled with blood.',q:'Why would a tetanic contraction be harmful in the heart?',o:['The heart must relax to refill with blood','It would slow the SA node','It would block the AV node','It would lower the threshold'],a:'All contractions of the heart are single contractions.'}]},
+ lab:{label:'Tetanic contraction lab',build:buildTetLab}}},
+
+{id:'ca',g:'Contraction of the heart',title:'Ca²⁺ and the force of a beat',scen:{
+ cicr:{label:'Ca²⁺-induced Ca²⁺ release',svg:M5A,steps:[
+  {on:['k1'],cap:'An action potential depolarizes the cell membrane, and the depolarization spreads down the T-tubules.'},
+  {on:['k2'],cap:'The depolarization opens voltage-gated Ca²⁺ channels in the cell membrane. There is no direct physical coupling between the membrane and the sarcoplasmic reticulum, as there is in skeletal muscle.'},
+  {on:['k3'],cap:'Ca²⁺ flows in from the extracellular fluid. This is only about 10% of the Ca²⁺ that reaches the cytosol, and on its own it is not enough to cause contraction.'},
+  {on:['k4'],cap:'Instead, this Ca²⁺ makes the sarcoplasmic reticulum release much larger amounts of Ca²⁺, about 90%. This is Ca²⁺-induced Ca²⁺ release. Cytosolic Ca²⁺ rises, cross-bridges form between actin and myosin, and the cell contracts.',q:'What is Ca²⁺-induced Ca²⁺ release?',o:['Ca²⁺ entering the cell triggers release of more Ca²⁺ from the sarcoplasmic reticulum','Ca²⁺ leaving the cell triggers relaxation','Ca²⁺ binding to f-channels triggers the pacemaker potential','Ca²⁺ in the blood triggers release of epinephrine'],a:'About 10% comes from outside the cell and about 90% from the sarcoplasmic reticulum.'},
+  {on:['k5'],cap:'After the action potential, transport systems return cytosolic Ca²⁺ to its low resting level. About 90% is pumped back into the sarcoplasmic reticulum by an ATP-driven Ca²⁺ pump, regulated by phospholamban.'},
+  {on:['k6'],cap:'About 10% leaves the cell, through a Na⁺–Ca²⁺ antiporter and a Ca²⁺-ATPase in the cell membrane.',q:'Where does most of the Ca²⁺ go when a cardiac muscle cell relaxes?',o:['Back into the sarcoplasmic reticulum','Out into the extracellular fluid','Into the mitochondria','Into the T-tubules, where it is stored'],a:'About 90% is pumped back into the sarcoplasmic reticulum and about 10% leaves the cell.'}]},
+ symp:{label:'Sympathetic stimulation',svg:M5B,steps:[
+  {on:['b1','b2'],cap:'Increased sympathetic activity releases norepinephrine from sympathetic nerve endings in the heart. Epinephrine in the blood also acts on the heart.'},
+  {on:['b3','b4'],cap:'Both act on β₁-adrenergic receptors of the cardiac muscle cells. Adenylyl cyclase is activated, more cAMP is formed, and cAMP-dependent kinases phosphorylate key proteins.',q:'Which receptors mediate the effect of norepinephrine on cardiac contraction?',o:['β₁-adrenergic receptors','Muscarinic receptors','α₁-adrenergic receptors only','Nicotinic receptors'],a:'They activate adenylyl cyclase and raise cAMP.'},
+  {on:['b5a','b6a','b7a'],cap:'Phosphorylated Ca²⁺ channels stay open longer, so more Ca²⁺ flows into the cell and more Ca²⁺ is released from the sarcoplasmic reticulum.'},
+  {on:['b8a'],cap:'The result is a more forceful contraction.',q:'How does sympathetic stimulation strengthen cardiac contraction?',o:['Phosphorylated Ca²⁺ channels stay open longer, so more Ca²⁺ enters','It lengthens the plateau of the SA node','It slows Ca²⁺ pumping into the sarcoplasmic reticulum','It blocks K⁺ channels permanently'],a:'More Ca²⁺ entry triggers more Ca²⁺-induced Ca²⁺ release.'},
+  {on:['b5b','b6b'],cap:'Phosphorylation of phospholamban speeds up the transport of Ca²⁺ back into the sarcoplasmic reticulum.'},
+  {on:['b8b'],cap:'The contraction therefore also becomes shorter. Sympathetic stimulation gives stronger and shorter contractions.',q:'What is the effect of phosphorylating phospholamban?',o:['Faster Ca²⁺ pumping into the sarcoplasmic reticulum and a shorter contraction','Slower Ca²⁺ pumping and a longer contraction','More Ca²⁺ entry from the extracellular fluid','Opening of f-channels'],a:'Phosphorylated phospholamban stimulates Ca²⁺ transport back into the sarcoplasmic reticulum, which shortens the contraction.'}]},
+ force:{label:'Force lab',build:buildForceLab},
+ digi:{label:'Case: Digitalis',svg:M5D,steps:[
+  {on:['case','fox'],cap:'Case: A horse with heart failure is treated with digitalis, a cardiac glycoside extracted from the purple foxglove. After an overdose its heartbeats can be heard several meters away. Predict how digitalis acts.'},
+  {on:['d1','d2'],cap:'Cardiac glycosides slow the removal of Ca²⁺ from the cytosol.',q:'How does digitalis strengthen cardiac contraction?',o:['It slows the removal of Ca²⁺ from the cytosol','It speeds Ca²⁺ pumping into the sarcoplasmic reticulum','It blocks Ca²⁺ entry into the cell','It raises the heart rate through the SA node'],a:'More Ca²⁺ stays available to the contractile proteins.'},
+  {on:['d3','curve'],cap:'More Ca²⁺ stays available to the contractile proteins. In a normal beat the rise in cytosolic Ca²⁺ is not enough for maximum force, so extra Ca²⁺ increases the force.',q:'Why can extra cytosolic Ca²⁺ increase the force of contraction?',o:['A normal beat does not raise Ca²⁺ enough for maximum force','Ca²⁺ shortens the refractory period','Ca²⁺ is used as fuel for contraction','Ca²⁺ opens the gap junctions'],a:'Anything that raises cytosolic Ca²⁺ strengthens contraction.'},
+  {on:['d4','use'],cap:'This is why digitalis is used in threatening or established heart failure: It strengthens the contractions of the weakened heart.'},
+  {on:['tox'],cap:'Too much digitalis causes poisoning, which occurs mainly in horses. The contractions become so powerful that the heartbeats can be heard several meters away.',q:'In which species does digitalis poisoning mainly occur?',o:['Horses','Cats','Pigs','Chickens'],a:'In poisoning the heartbeats can be heard several meters away.'}]}}}
+];
+
+const INTRO={
+ kinds:{do:['Turn on Predict mode and say what each new part will be before it appears.','Finish by listing two differences between contractile and autorhythmic cells.'],
+  lo:['Compare contractile and autorhythmic cardiac muscle cells.','Explain how gap junctions let an action potential spread from cell to cell.','State where the SA node lies, and why it is the fastest autorhythmic site.']},
+ pace:{do:['Generation of action potentials in the SA node: Before each step, predict which channel opens next and which way the ions move.','Altered autonomic activity: Before each curve appears, predict whether it will reach threshold sooner or later.','Effect of the autonomic nervous system: Answer Predict 1 and Predict 2, start the race, then compare the beat counts.','Finish by drawing the generation of action potentials in the SA node from memory, numbering the channels 1 to 5.'],
+  lo:['Describe the ion channels and ion movements during the generation of action potentials in the SA node.','Explain why the SA node action potential depends on Ca²⁺.','Explain how sympathetic and parasympathetic activity change the pacemaker potential and the heart rate.']},
+ rhythm:{do:['Case: A fit animal: Discuss the case before pressing Next.','The pacemaker hierarchy: Before each train appears, predict which engine will set the speed.','Live model: Try each condition and both ends of the slider.'],
+  lo:['Explain why a fit animal has a low resting heart rate.','Explain why the SA node is the pacemaker of the heart.','State what happens to the heart rate when the SA node fails.']},
+ cond:{do:['Propagation through the heart: Press Next one step at a time and name each part before its label appears. Colored areas are depolarized.','At the AV node, predict why a delay is useful.','Use the last step to revise the four stages in order.'],
+  lo:['Describe the path of an impulse from the SA node to the ventricles.','Explain the role of the annulus fibrosus.','Explain the cause and the purpose of the AV node delay.','Explain why fast conduction in the Purkinje fibers matters.','Explain why the apex contracts before the base.','Compare the Purkinje fibers of small and large mammals.','Describe the order in which the atria and ventricles are depolarized.']},
+ cell:{do:['Action potential: Before each phase appears, predict which permeability will change.','Refractory period: Predict whether each cell can produce tetanic contractions.','Tetanic contraction lab: Predict what each cell will do at 20 per second, then test it.'],
+  lo:['Describe the ion permeability changes in each phase of the ventricular action potential.','Compare the action potentials of contractile cells and SA node cells.','Compare the refractory periods of skeletal and cardiac muscle.','Explain why heart muscle cannot produce tetanic contractions, and why this matters.']},
+ ca:{do:['Ca²⁺-induced Ca²⁺ release: Predict where the Ca²⁺ comes from and where it goes at each step.','Sympathetic stimulation: Predict each box before it appears.','Force lab: Predict whether each condition will strengthen or weaken the beat, then select it.','Case: Digitalis: Discuss the case before pressing Next.'],
+  lo:['Describe Ca²⁺-induced Ca²⁺ release, including the share of Ca²⁺ from each source.','Describe how Ca²⁺ is removed from the cytosol.','Explain how sympathetic stimulation makes contraction stronger and shorter.','Explain how extracellular Ca²⁺ affects the force of contraction.','Explain how digitalis strengthens contraction, and why it is used in heart failure.']}};
+
+const TESTX={
+ kinds:[{q:'About what proportion of cardiac muscle cells are contractile?',o:['About 99%','About 50%','About 10%','About 1%'],a:'The rest are non-contractile autorhythmic cells.'}],
+ pace:[{q:'How does increased sympathetic activity change the pacemaker potential?',o:['It makes the drift towards threshold faster','It lowers the threshold value','It makes the action potential taller','It stops the drift completely'],a:'The steeper pacemaker potential reaches threshold sooner.'},
+  {q:'How does increased parasympathetic activity reduce the heart rate?',o:['By slowing the drift of the membrane potential towards threshold','By raising the threshold value','By blocking the AV node completely','By making the action potential longer'],a:'A flatter pacemaker potential takes longer to reach threshold.'},
+  {q:'What is the approximate threshold of an SA node cell?',o:['About −40 mV','About −90 mV','About −65 mV','About +20 mV'],a:'The membrane drifts from about −65 mV to about −40 mV.'}],
+ rhythm:[{q:'Can the heart beat without nervous input?',o:['Yes: The SA node generates action potentials on its own','No: Each beat needs a nerve impulse','Only if the AV node is removed','Only during sleep'],a:'The heart can beat regularly without nervous input. The autonomic nervous system influences the heart rate.'}],
+ cond:[{q:'How long does the impulse take to pass through the AV node in a medium-sized mammal?',o:['About 0.1 s','About 1 s','About 1 ms','About 10 s'],a:'Small cells with few gap junctions conduct slowly.'},
+  {q:'What is the only electrical pathway from the atria to the ventricles?',o:['The bundle of His','The annulus fibrosus','The interatrial septum','The coronary arteries'],a:'It is the only part of the conduction system that penetrates the annulus fibrosus, which is otherwise an electrical insulator.'}],
+ cell:[{q:'Which channels produce the plateau of the ventricular action potential?',o:['Voltage-gated Ca²⁺ channels','f-channels','Fast Na⁺ channels','Gap junctions'],a:'They lack the rapid inactivation of the Na⁺ channels.'}],
+ ca:[{q:'What happens to cardiac contraction if extracellular Ca²⁺ falls?',o:['It becomes weaker','It becomes stronger','It is unchanged','It becomes tetanic'],a:'Less Ca²⁺ enters, so less is released from the sarcoplasmic reticulum.'},
+  {q:'Which two effects does sympathetic stimulation have on each contraction?',o:['Stronger and shorter','Weaker and longer','Stronger and longer','Weaker and shorter'],a:'Ca²⁺ channels and phospholamban are both phosphorylated.'}]};
+
+MODS.forEach((m,i)=>m.n=i+1);
+const hashS=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))|0;return Math.abs(h);};
+function mcqBlock(q,o,expl,key){const sh=shOf(q,o.length),opts=o.map((x,i)=>({x,c:i===0})),rot=opts.slice(sh).concat(opts.slice(0,sh)),done=S.ans[key];
+  return `<div class="ask mcq" data-key="${key}"><b class="k">Ask the class</b><p class="mq">${q}</p><div class="mopts">${rot.map((r,i)=>`<button class="mopt${done&&r.c?' right':''}" data-c="${r.c?1:0}" ${done?'disabled':''}><span class="ml">${'ABCD'[i]}</span><span>${r.x}</span></button>`).join('')}</div><p class="mfb good" ${done?'':'hidden'}>Correct.</p><span class="ans" ${done?'':'hidden'}>${expl}</span></div>`;}
+function wireMcq(root,onRight){root.querySelectorAll('.mcq').forEach(box=>{box.querySelectorAll('.mopt').forEach(b=>b.onclick=()=>{const ok=b.dataset.c==='1',fb=box.querySelector('.mfb');fb.hidden=false;
+  if(!ok)box.dataset.miss=1;
+  if(ok){if(onRight)onRight(!box.dataset.miss);b.classList.add('right');fb.className='mfb good';fb.textContent='Correct.';S.ans[box.dataset.key]=1;box.querySelectorAll('.mopt').forEach(x=>x.disabled=true);box.querySelector('.ans').hidden=false;}
+  else{b.classList.add('wrong');b.disabled=true;fb.className='mfb bad';fb.textContent='Not quite. Try another option.';}});});}
+/* ---------- engine ---------- */
+const S={mod:null,scen:null,i:0,phase:1,predict:false,timer:null,ans:{}};
+const stage=$('#stage'),capEl=$('#cap'),extraEl=$('#extra'),scenEl=$('#scen');
+const steps=()=>S.mod.scen[S.scen].steps;
+const sp=()=>(S.predict&&steps().length>1)?0:1;
+const sel=(root,k)=>root.querySelectorAll(`[data-k="${k}"],[data-t="${k}"]`);
+function apply(root,st,now){
+  (st.on||[]).forEach(k=>sel(root,k).forEach(e=>{e.classList.add('on');if(now)e.classList.add('now');}));
+  (st.off||[]).forEach(k=>sel(root,k).forEach(e=>e.classList.remove('on','now')));
+  (st.dim||[]).forEach(k=>sel(root,k).forEach(e=>e.classList.add('dim')));
+  if(now)(st.hot||[]).forEach(k=>sel(root,k).forEach(e=>e.classList.add('hot')));
+  for(const[k,v]of Object.entries(st.set||{}))sel(root,k).forEach(e=>e.textContent=CAP(v));
+  for(const[k,v]of Object.entries(st.fill||{}))sel(root,k).forEach(e=>{const t=e.tagName.toLowerCase()==='g'?e.querySelector('rect,ellipse,path,circle'):e;if(t)t.style.fill=v;});
+  for(const[k,v]of Object.entries(st.w||{}))sel(root,k).forEach(e=>e.setAttribute('width',(v*+e.dataset.max).toFixed(1)));
+}
+function tween(e,a,b){const t0=performance.now(),D=700;const f=t=>{const p=Math.min(1,(t-t0)/D),q=1-Math.pow(1-p,3);e.setAttribute('width',(a+(b-a)*q).toFixed(1));if(p<1)requestAnimationFrame(f);};e.setAttribute('width',a.toFixed(1));requestAnimationFrame(f);}
+function draw(){
+  const m=S.mod,st=steps(),cur=st[S.i];
+  stage.innerHTML=m.scen[S.scen].svg||m._svg;const root=stage.firstElementChild;
+  const prevW={};st.slice(0,S.i).forEach(s=>Object.assign(prevW,s.w||{}));
+  for(let j=0;j<=S.i;j++)apply(root,st[j],j===S.i);
+  for(const[k,v]of Object.entries(cur.w||{}))if(k in prevW&&!matchMedia('(prefers-reduced-motion: reduce)').matches)sel(root,k).forEach(e=>tween(e,prevW[k]*e.dataset.max,v*e.dataset.max));
+  const hide=S.phase===0;stage.classList.toggle('predict-hide',hide);
+  capEl.innerHTML=hide?`<div class="ask" style="margin-top:0"><b class="k">Predict</b>What happens in this step? Discuss it, then press Next to reveal.</div>`:`<p class="cap">${cur.cap}</p>`;
+  const one=st.length===1;$('#ctrl').classList.toggle('single',one);
+  $('#count').textContent=`Step ${S.i+1} of ${st.length}`;
+  $('#bBack').disabled=S.i===0&&S.phase===sp();
+  $('#bNext').disabled=S.i===st.length-1&&S.phase===1;
+  $('#bPlay').textContent=S.timer?'Pause':(S.i===st.length-1&&S.phase===1?'Replay':'Play');
+  if(m.after)m.after(root);
+}
+function next(){const st=steps();if(S.phase===0){S.phase=1;}else if(S.i<st.length-1){S.i++;S.phase=sp();}else return false;draw();return true;}
+function back(){if(S.i>0){S.i--;S.phase=1;}else if(S.phase===1&&sp()===0){S.phase=0;}else return;draw();}
+function stopPlay(){clearTimeout(S.timer);S.timer=null;const b=$('#bPlay');if(b)b.textContent='Play';}
+function play(){if(S.timer){stopPlay();return;}const st=steps();if(S.i===st.length-1&&S.phase===1){S.i=0;S.phase=sp();draw();}
+  const tick=()=>{const c=steps()[S.i];S.timer=setTimeout(()=>{if(!next()){stopPlay();return;}if(S.i===steps().length-1&&S.phase===1){stopPlay();draw();return;}tick();},S.phase===0?4000:(c.dur||6500));};
+  tick();$('#bPlay').textContent='Pause';}
+function openModule(id){
+  const m=MODS.find(x=>x.id===id)||MODS[0];
+  stopPlay();S.mod=m;S.i=0;
+  document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.id===m.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  $('#mt').textContent=`${m.n}. ${m.title}`;$('#mref').textContent='';document.title=`${m.title}: The cardiac cell`;
+  showIntro(m);
+  stage.className='stage';
+  if(m.build){scenEl.innerHTML='';extraEl.innerHTML=m.extra||'';$('#panel').hidden=true;m.build(stage,extraEl);return;}
+  if(!m._svg&&m.svg)m._svg=typeof m.svg==='function'?m.svg():m.svg;
+  const keys=Object.keys(m.scen);S.scen=keys[0];
+  scenEl.innerHTML=keys.length>1?keys.map(k=>`<button data-s="${k}" aria-pressed="${k===S.scen}">${m.scen[k].label}</button>`).join(''):'';
+  scenEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{stopPlay();S.scen=b.dataset.s;S.i=0;scenEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showScen(m);});
+  showScen(m);
+}
+function showScen(m){
+  const sc=m.scen[S.scen];stage.className='stage';
+  if(sc.build){$('#panel').hidden=true;extraEl.innerHTML='';sc.build(stage,extraEl);return;}
+  $('#panel').hidden=false;extraEl.innerHTML=m.extra||'';
+  if(m.init)m.init(extraEl);
+  S.phase=sp();draw();if(m.autoplay&&!S.introOpen)play();
+}
+
+function showIntro(m){const it=INTRO[m.id];if(!it)return;S.introOpen=true;
+  $('#introN').textContent=`Module ${m.n}`;$('#introT').textContent=m.title;
+  $('#introDo').innerHTML=it.do.filter(x=>!x.includes('Ask the class')).concat('When you have finished, press Test yourself below the module title.').map(x=>`<li>${x}</li>`).join('');$('#introLo').innerHTML=it.lo.map(x=>`<li>${x}</li>`).join('');
+  $('#intro').hidden=false;setTimeout(()=>$('#introGo').focus(),30);}
+function closeIntro(){if(!S.introOpen)return;S.introOpen=false;$('#intro').hidden=true;const m=S.mod;
+  if(m&&m.autoplay&&m.scen&&!m.scen[S.scen].build)play();}
+$('#introGo').onclick=closeIntro;
+$('#intro').addEventListener('click',e=>{if(e.target.id==='intro')closeIntro();});
+$('#bIntro').onclick=()=>{stopPlay();if(S.mod.scen&&!S.mod.build)draw();showIntro(S.mod);};
+
+const nodeName=n=>n.l.split('\n')[0].replace(/\|/g,' ');
+function buildTest(m){const out=[],seen=new Set(),add=(q,o,a)=>{if(seen.has(q))return;seen.add(q);out.push({q,o,a});};
+  if(m.scen)Object.values(m.scen).forEach(sc=>(sc.steps||[]).forEach(st=>{if(st.q&&st.o)add(st.q,st.o,st.a||'');}));
+  (TESTX[m.id]||[]).forEach(x=>add(x.q,x.o,x.a));
+  if(m.game){const pool=m.nodes.filter(n=>n.id!=='root');m.game.items.forEach((x,i)=>{const others=pool.filter(n=>n.id!==x.a&&!(x.not||[]).includes(n.id)),ds=x.d?x.d.map(id=>pool.find(n=>n.id===id)):[0,1,2].map(k=>others[(i+k*2)%others.length]);add(x.t,[nodeName(pool.find(n=>n.id===x.a)),...ds.map(nodeName)],x.w);});}
+  return out;}
+
+var QPOS=null;const QPAT=[2,0,3,1,3,1,2,0];
+function shOf(q,n){if(!QPOS){QPOS={};let k=0;MODS.forEach(m=>buildTest(m).forEach(it=>{if(!(it.q in QPOS))QPOS[it.q]=QPAT[k++%8];}));}
+  const p=(q in QPOS?QPOS[q]:hashS(q))%n;return (n-p)%n;}
+
+const QZ={list:[],i:0,score:0,open:false};
+function quizRender(){const body=$('#qBody'),nx=$('#qNext');
+  if(QZ.i>=QZ.list.length){$('#qProg').textContent='Finished';body.innerHTML=`<p class="qscore">${QZ.score} of ${QZ.list.length}</p><p style="text-align:center;margin:0">answered correctly on the first try.</p>`;nx.textContent='Try again';return;}
+  const it=QZ.list[QZ.i],key='quiz|'+QZ.i;delete S.ans[key];
+  $('#qProg').textContent=`Question ${QZ.i+1} of ${QZ.list.length}`;
+  body.innerHTML=mcqBlock(it.q,it.o,it.a,key).replace('<b class="k">Ask the class</b>','');
+  wireMcq(body,first=>{if(first)QZ.score++;});
+  nx.textContent=QZ.i===QZ.list.length-1?'See my score':'Next question';}
+function openQuiz(){stopPlay();QZ.list=buildTest(S.mod);QZ.i=0;QZ.score=0;QZ.open=true;$('#qT').textContent='Test yourself: '+S.mod.title;$('#quiz').hidden=false;quizRender();setTimeout(()=>$('#qNext').focus(),30);}
+function closeQuiz(){QZ.open=false;$('#quiz').hidden=true;}
+$('#bTest').onclick=openQuiz;$('#qClose').onclick=closeQuiz;
+$('#quiz').addEventListener('click',e=>{if(e.target.id==='quiz')closeQuiz();});
+$('#qNext').onclick=()=>{if(QZ.i>=QZ.list.length){QZ.i=0;QZ.score=0;}else QZ.i++;quizRender();};
+/* nav */
+let navHTML='',lastG='';
+MODS.forEach(m=>{if(m.g!==lastG){navHTML+=`<div class="grp">${m.g}</div>`;lastG=m.g;}navHTML+=`<a href="#${m.id}" data-id="${m.id}"><span class="n">${m.n}</span><span>${m.title}</span></a>`;});
+$('#nav').innerHTML=navHTML;
+$('#bNext').onclick=()=>{stopPlay();next();};
+$('#bBack').onclick=()=>{stopPlay();back();};
+$('#bPlay').onclick=play;
+$('#pred').onchange=e=>{S.predict=e.target.checked;if(S.mod&&S.mod.scen){S.phase=sp();draw();}};
+$('#bPresent').onclick=()=>{const on=document.body.classList.toggle('present');$('#bPresent').setAttribute('aria-pressed',on);$('#bPresent').textContent=on?'Show modules':'Present';};
+document.addEventListener('keydown',e=>{
+  if(S.introOpen){if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();closeIntro();}return;}
+  if(QZ.open){if(e.key==='Escape')closeQuiz();return;}
+  const tag=(e.target.tagName||'').toLowerCase();if(['input','select','textarea'].includes(tag))return;
+  if(e.key==='Escape'&&document.body.classList.contains('present')){$('#bPresent').click();return;}
+  if(!S.mod||S.mod.build||$('#panel').hidden)return;
+  if(e.key==='ArrowRight'){e.preventDefault();stopPlay();next();}
+  else if(e.key==='ArrowLeft'){e.preventDefault();stopPlay();back();}
+});
+window.addEventListener('hashchange',()=>openModule(location.hash.slice(1)));
+openModule(location.hash.slice(1));
+
+</script>
+</body>
+</html>
