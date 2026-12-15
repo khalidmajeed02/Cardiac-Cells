@@ -722,35 +722,35 @@ const M3=(()=>{const G='translate(170 20)';const g=(inner)=>`<g transform="${G}"
 
 
 /* ================= Module 4: contractile cell ================= */
-function ventV(t){if(t<-0.006||t>=0.25)return -90;if(t<0){const u=(t+0.006)/0.006;return -90+20*u*u;}if(t<0.002)return -70+100*Math.sin(Math.PI/2*t/0.002);if(t<0.02)return 12+18*Math.exp(-(t-0.002)/0.005);if(t<0.19){const u=(t-0.02)/0.17;return 12.5-12.5*u*u;}const w=(t-0.19)/0.06;return -(9.2*w+80.8*w*w*w);}
-function pK(t){if(t<0||t>0.25)return 1;const u=t/0.25;return 1-0.85*Math.sin(Math.PI*Math.pow(u,0.75));}
-function pNa(t){if(t<0)return 0.06;if(t<0.004)return 0.06+0.94*Math.sin(Math.PI*t/0.008);if(t<0.012)return 0.06+0.94*Math.exp(-(t-0.004)/0.002);return 0.06;}
-function pCa(t){if(t<0)return 0.05;if(t<0.04)return 0.05+0.9*Math.sin(Math.PI/2*t/0.04);if(t<0.23)return 0.95-0.5*(t-0.04)/0.19;if(t<0.25)return 0.45-0.4*(t-0.23)/0.02;return 0.05;}
-const M4A=(()=>{const x0=190,x1=770,T0=-0.08,T1=0.36,X=t=>x0+(t-T0)/(T1-T0)*(x1-x0);
+function ventV(t){if(t<-0.006||t>=0.29)return -90;if(t<0){const u=(t+0.006)/0.006;return -90+20*u*u;}if(t<0.003)return -70+85*Math.sin(Math.PI/2*t/0.003);if(t<0.04)return -3+18*Math.exp(-(t-0.003)/0.008);if(t<0.2)return -3-11*Math.pow((t-0.04)/0.16,1.5);const w=(t-0.2)/0.09,L=x=>1/(1+Math.exp(-8*(x-0.55))),l0=L(0),l1=L(1);return -14-76*(L(w)-l0)/(l1-l0);}
+function pK(t){if(t<0.005||t>0.25)return 1;const u=(t-0.005)/0.245;return 1-0.85*Math.sin(Math.PI*Math.pow(u,0.82));}
+function pNa(t){if(t<0)return 0.06;if(t<0.01)return 0.06+0.94*t/0.01;return 0.06+0.94*Math.exp(-(t-0.01)/0.004);}
+function pCa(t){if(t<0.005)return 0.05;if(t<0.06){const u=(t-0.005)/0.055;return 0.05+0.9*u*u*(3-2*u);}if(t<0.24)return 0.95-0.6*(t-0.06)/0.18;if(t<0.27)return 0.35-0.3*(t-0.24)/0.03;return 0.05;}
+const M4A=(()=>{const x0=190,x1=770,T0=-0.06,T1=0.38,X=t=>x0+(t-T0)/(T1-T0)*(x1-x0);
  const rows=[{f:ventV,lo:-100,hi:30,y0:22,y1:178,cls:'tr',n:'Membrane potential'},{f:pK,lo:0,hi:1.1,y0:196,y1:262,cls:'tr kch',n:'K⁺ permeability'},{f:pNa,lo:0,hi:1.1,y0:280,y1:346,cls:'tr nach',n:'Na⁺ permeability'},{f:pCa,lo:0,hi:1.1,y0:364,y1:420,cls:'tr cach',n:'Ca²⁺ permeability'}];
  const Ys=rows.map(r=>v=>r.y1-(v-r.lo)/(r.hi-r.lo)*(r.y1-r.y0));
- const W=[['g4a',T0,0],['g0',0,0.002],['g1',0.002,0.02],['g2',0.02,0.19],['g3',0.19,0.25],['g4b',0.25,T1]];
+ const W=[['g4a',T0,0],['g0',0,0.003],['g1',0.003,0.04],['g2',0.04,0.2],['g3',0.2,0.29],['g4b',0.29,T1]];
  let ax='';rows.forEach((r,i)=>{ax+=LN(x0,r.y0,x0,r.y1)+LN(x0,r.y1,x1,r.y1)+T(x0-44,(r.y0+r.y1)/2,r.n.split(' ')[0],'t-b','text-anchor="end"')+T(x0-44,(r.y0+r.y1)/2+18,r.n.split(' ').slice(1).join(' '),'t-s','text-anchor="end"');
    ax+=rows[0]===r?LN(x0,Ys[0](-70),x1,Ys[0](-70),'thrl')+T(x1,Ys[0](-70)-6,'Threshold','t-s','text-anchor="end"')+[0,-50,-100].map(v=>T(x0-4,Ys[0](v)+4,String(v).replace('-','−'),'t-e nocap','text-anchor="end"')).join('')+LN(x0,Ys[0](0),x1,Ys[0](0),'grid'):'';});
  ax+=[0,0.1,0.2,0.3].map(t=>T(X(t),438,t+' s','t-c t-e nocap')).join('');
  ax+=rows.map((r,i)=>TR(PTH(r.f,T0,T1,X,Ys[i],300),'tr faint')).join('');
  const grp=W.map(([k,a,b])=>K(k,rows.map((r,i)=>TR(PTH(r.f,a,b,X,Ys[i],b-a<0.01?30:120),r.cls)).join(''))).join('');
  const band=(k,a,b)=>K(k,`<rect x="${f1(X(a)-3)}" y="16" width="${f1(Math.max(8,X(b)-X(a)+6))}" height="408" rx="4" class="band"/>`);
- const nums=[['n0',0.001,-20,'0',-16],['n1',0.008,30,'1',16],['n2',0.11,26,'2',0],['n3',0.22,-30,'3',18],['n4',0.29,-78,'4',0]].map(([k,t,v,s,dx])=>K(k,BADGE(X(t)+dx,Ys[0](v),s))).join('');
- const ions=K('i0',T(X(0)-10,Ys[0](-52),'Na⁺ in fast','t-b nocap nT','text-anchor="end"'))+K('i2',T(X(0.1),Ys[0](-12),'Ca²⁺ in slow','t-c t-b nocap cT'))+K('i3',T(X(0.25)+10,Ys[0](-40),'K⁺ out fast','t-b nocap kT'));
- return SV(`${band('b4a',T0,0)}${band('b0',0,0.002)}${band('b1',0.002,0.02)}${band('b2',0.02,0.19)}${band('b3',0.19,0.25)}${band('b4b',0.25,T1)}${K('ax',ax)}${grp}${nums}${ions}`,'0 0 800 440','Ventricular action potential and ion permeabilities');})();
+ const nums=[['n0',0.0015,-30,'0',-16],['n1',0.012,22,'1',16],['n2',0.12,12,'2',0],['n3',0.255,-40,'3',-24],['n4',0.33,-78,'4',0]].map(([k,t,v,s,dx])=>K(k,BADGE(X(t)+dx,Ys[0](v),s))).join('');
+ const ions=K('i0',T(X(0.004)+10,Ys[0](-62),'Na⁺ in fast','t-b nocap nT'))+K('i2',T(X(0.12),Ys[0](-32),'Ca²⁺ in slow','t-c t-b nocap cT'))+K('i3',T(X(0.258)+6,Ys[0](-30),'K⁺ out fast','t-b nocap kT'));
+ return SV(`${band('b4a',T0,0)}${band('b0',0,0.003)}${band('b1',0.003,0.04)}${band('b2',0.04,0.2)}${band('b3',0.2,0.29)}${band('b4b',0.29,T1)}${K('ax',ax)}${grp}${nums}${ions}`,'0 0 800 440','Ventricular action potential and ion permeabilities');})();
 
 const M4B=(()=>{const x0=170,x1=760;
  const sk=(t)=>t<0.002?-85+115*t/0.002:(t<0.004?30-115*(t-0.002)/0.002:-85);
  const skF=t=>{const u=(t-0.006)/0.02;return u<0?0:u*Math.exp(1-u);};
- const Xa=t=>x0+t/0.08*(x1-x0),Xb=t=>x0+t/0.32*(x1-x0);
+ const Xa=t=>x0+t/0.08*(x1-x0),Xb=t=>x0+t/0.36*(x1-x0);
  const Ya=v=>110-(v+90)/125*80,Yfa=f=>190-f*60,Yb=v=>328-(v+90)/120*72,Yfb=f=>410-f*60;
- const cF=t=>{const u=t-0.02;return u<0||u>0.27?0:Math.pow(Math.sin(Math.PI*u/0.27),2);};
+ const cF=t=>{const u=t-0.02;return u<0||u>0.3?0:Math.pow(Math.sin(Math.PI*u/0.3),2);};
  return SV(`
  ${K('a',`${T(30,22,'Skeletal muscle cell','t-b')}${T(x0-10,82,'Action','t-b','text-anchor="end"')}${T(x0-10,100,'potential','t-s','text-anchor="end"')}${T(x0-10,172,'Force','t-b','text-anchor="end"')}${LN(x0,192,x1,192)}${TR(PTH(sk,0,0.08,Xa,Ya,400))}${TR(PTH(skF,0,0.08,Xa,Yfa,200),'tr inkT')}${[0,0.02,0.04,0.06,0.08].map(t=>T(Xa(t),210,Math.round(t*1000)+' ms','t-c t-e nocap')).join('')}`)}
  ${K('aref',`<rect x="${f1(Xa(0))}" y="30" width="${f1(Xa(0.004)-Xa(0))}" height="164" class="band"/><path d="M${f1(Xa(0.004))} 26 V194" class="mark"/>${T(Xa(0.004)+8,40,'End of refractory period: Before force develops','t-s')}`)}
- ${K('b',`${T(30,240,'Cardiac muscle cell','t-b')}${T(x0-10,292,'Action','t-b','text-anchor="end"')}${T(x0-10,310,'potential','t-s','text-anchor="end"')}${T(x0-10,392,'Force','t-b','text-anchor="end"')}${LN(x0,412,x1,412)}${TR(PTH(t=>ventV(t-0.006),0,0.32,Xb,Yb,400))}${TR(PTH(cF,0,0.32,Xb,Yfb,200),'tr inkT')}${[0,0.1,0.2,0.3].map(t=>T(Xb(t),430,Math.round(t*1000)+' ms','t-c t-e nocap')).join('')}`)}
- ${K('bref',`<rect x="${f1(Xb(0.006))}" y="248" width="${f1(Xb(0.246)-Xb(0.006))}" height="166" class="band"/><path d="M${f1(Xb(0.246))} 246 V414" class="mark"/>${T(Xb(0.246)-8,240,'End of refractory period: Almost the end of contraction','t-s','text-anchor="end"')}`)}
+ ${K('b',`${T(30,240,'Cardiac muscle cell','t-b')}${T(x0-10,292,'Action','t-b','text-anchor="end"')}${T(x0-10,310,'potential','t-s','text-anchor="end"')}${T(x0-10,392,'Force','t-b','text-anchor="end"')}${LN(x0,412,x1,412)}${TR(PTH(t=>ventV(t-0.006),0,0.36,Xb,Yb,400))}${TR(PTH(cF,0,0.36,Xb,Yfb,200),'tr inkT')}${[0,0.1,0.2,0.3].map(t=>T(Xb(t),430,Math.round(t*1000)+' ms','t-c t-e nocap')).join('')}`)}
+ ${K('bref',`<rect x="${f1(Xb(0.006))}" y="248" width="${f1(Xb(0.276)-Xb(0.006))}" height="166" class="band"/><path d="M${f1(Xb(0.276))} 246 V414" class="mark"/>${T(Xb(0.276)-8,240,'End of refractory period: Almost the end of contraction','t-s','text-anchor="end"')}`)}
 `,'0 0 800 440','Refractory period and contraction in skeletal and cardiac muscle');})();
 
 /* ================= Module 5: Ca and force ================= */
@@ -848,7 +848,7 @@ function buildPaceLab(stage,extra){const my=++LIVE;const sim=makeSim();let run=t
     cols.forEach(([s,lab,col,al],r)=>{const y=cy0+r*rh;c.fillStyle=css('--surf2');c.fillRect(L,y+1,Rr-L,rh-3);c.fillStyle=mute;c.textAlign='right';c.fillText(lab,L-6,y+rh/2);c.globalAlpha=al;c.fillStyle=col;const a=sim.hist.sa;
       for(let j=0;j<a.length-1;j++){const q=a[j][2];if(!(q===s||(s===1&&q===5)))continue;const x0=Math.max(L,tx(a[j][0])),x1=tx(a[j+1][0]);if(x1>L)c.fillRect(x0,y+2,x1-x0+0.6,rh-5);}c.globalAlpha=1;});});}
 
-function buildTetLab(stage,extra){const my=++LIVE;let t=0,run=true,rate=0,next=0,speed=0.25,tot=0,rej=0;const sk=[],cd=[],cdr=[],W=1.2,CDR=0.24;
+function buildTetLab(stage,extra){const my=++LIVE;let t=0,run=true,rate=0,next=0,speed=0.25,tot=0,rej=0;const sk=[],cd=[],cdr=[],W=1.2,CDR=0.27;
   stage.innerHTML=`<div class="lgrid"><div class="lctl">
    <p class="lh">Stimulate both cells</p><div class="row"><button id="ltS" class="primary">Stimulate once</button></div>
    <p class="lh">Repeat the stimulus</p><div class="row" id="ltR">${[0,2,4,8,20,40].map(r=>`<button data-r="${r}" aria-pressed="${r===0}">${r?r+' per s':'Off'}</button>`).join('')}</div>
@@ -860,9 +860,9 @@ function buildTetLab(stage,extra){const my=++LIVE;let t=0,run=true,rate=0,next=0
   $('#ltS').onclick=()=>{run=true;$('#ltRun').textContent='Pause';stim();};
   stage.querySelectorAll('#ltR button').forEach(b=>b.onclick=()=>{rate=+b.dataset.r;next=t;tot=0;rej=0;stage.querySelectorAll('#ltR button').forEach(x=>x.setAttribute('aria-pressed',x===b));run=true;$('#ltRun').textContent='Pause';});
   $('#ltRun').onclick=()=>{run=!run;$('#ltRun').textContent=run?'Pause':'Play';};$('#ltSp').onchange=e=>speed=+e.target.value;
-  const skT=u=>u<0?0:(u/0.035)*Math.exp(1-u/0.035),cdT=u=>u<0||u>0.26?0:Math.pow(Math.sin(Math.PI*u/0.26),2);
+  const skT=u=>u<0?0:(u/0.035)*Math.exp(1-u/0.035),cdT=u=>u<0||u>0.3?0:Math.pow(Math.sin(Math.PI*u/0.3),2);
   const skF=x=>{let s=0;for(const a of sk)s+=skT(x-a-0.004);return 3.5*Math.tanh(s/3.5);},cdF=x=>{let s=0;for(const a of cd)s+=cdT(x-a-0.02);return s;};
-  const cdAP=x=>{for(let i=cd.length-1;i>=0;i--){const d=x-cd[i];if(d>=0)return d<0.3?ventV(d):-88;}return -88;};
+  const cdAP=x=>{for(let i=cd.length-1;i>=0;i--){const d=x-cd[i];if(d>=0)return d<0.32?ventV(d):-88;}return -88;};
   let lastMsg='';const msg=()=>{let m;if(!sk.length&&!rate)m='Press Stimulate once. Then predict what will happen to each cell at 20 per second, and try it.';
     else if(rate>=20)m=`Skeletal muscle: The twitches fuse into a sustained tetanic contraction. Cardiac muscle: ${rej} of ${tot} stimuli fell in the refractory period and were ignored, so every contraction is a single contraction that relaxes, and the heart can refill.`;
     else if(rate>=4)m=`The skeletal twitches begin to sum, because their refractory period is very short. In cardiac muscle, stimuli that arrive too early are ignored (${rej} of ${tot} so far).`;
